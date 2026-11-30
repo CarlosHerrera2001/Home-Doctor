@@ -133,3 +133,33 @@ Los enlaces «Cómo llegar» abren Google Maps en auto o a pie; Google muestra l
 estimado. La aplicación no calcula ni inventa esos tiempos. Estos enlaces funcionan sin API key.
 
 Sitio de Hosting configurado: `home-doctor-bolivia`. Dirección: https://home-doctor-bolivia.web.app
+
+### Informes de laboratorio
+
+El portal del laboratorio incluye «Informes y resultados» e «Intervalos de referencia».
+Se puede rellenar una tabla de pruebas o adjuntar un PDF (máximo 5 MB y 100 páginas,
+sin contraseña). La descarga agrega cabecera granate, logo y marca de agua de Home Doctor,
+fondo blanco, texto negro y observaciones generales. El formato generado no lleva firma;
+un PDF adjunto conserva el contenido de su original.
+
+El laboratorio introduce manualmente la identificación, nacimiento y sexo del paciente,
+el responsable del análisis, resultados y observaciones. La identidad del laboratorio y la
+fecha son automáticas. Un correo de cuenta de paciente existente vincula la entrega con
+«Resultados de laboratorio» del paciente; sin correo, el laboratorio puede descargarlo
+para entregarlo por su cuenta. La cuenta destinataria no cambia al editar el informe.
+
+Los intervalos **no son valores clínicos universales precargados**. El responsable configura
+y valida cada combinación de prueba, unidad, método/equipo, muestra, sexo y contexto/población,
+con su fuente y versión. La edad usa días, meses o años completos: mínimo incluido, máximo
+excluido. Un único intervalo coincidente se asigna automáticamente; las superposiciones bloquean
+la emisión. Si no hay referencia aplicable, el emisor debe declararlo expresamente y el PDF
+indica «No establecido / no aplica». Los informes conservan una copia del intervalo aplicado.
+
+Los PDF originales se cifran antes de subirse a Cloudinary; sus claves permanecen en el
+documento privado de Firestore. Solo el laboratorio emisor habilitado puede escribir; el
+paciente destinatario solo lee/descarga. Administradores y terceros no acceden a estos informes.
+La aprobación de una membresía no acredita habilitación sanitaria: no se imprime ninguna
+afirmación de acreditación no documentada.
+
+Validación: `npm test`, `npm run test:reglas`, `node tests/interfaz-laboratorios.mjs` y
+`node tests/pdf-laboratorio.mjs` (ejemplos sintéticos de PDF, sin datos clínicos reales).

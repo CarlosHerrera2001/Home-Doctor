@@ -28,3 +28,4 @@ dist-ssr
 
 # Archivos sintéticos y revisiones locales de documentos
 .tmp/
+tmp/pdfs/

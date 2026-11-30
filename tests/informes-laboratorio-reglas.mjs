@@ -23,8 +23,13 @@ try{
   await assertFails(setDoc(doc(pac,'informesLaboratorio','suplantado'),datos))
   await assertFails(setDoc(doc(lab,'informesLaboratorio','sin-revisar'),{...datos,revisado:false}))
   await assertFails(setDoc(doc(lab,'informesLaboratorio','pdf-publico'),{...datos,modo:'pdf',tipoAnalisis:'Prueba',resultados:[],adjunto:{url:'https://example.test/original.pdf',cifrada:false}}))
+  await assertSucceeds(setDoc(doc(lab,'informesLaboratorio','pdf-cifrado'),{...datos,modo:'pdf',tipoAnalisis:'Prueba sintética',resultados:[],adjunto:{url:'https://res.cloudinary.com/demo/image/upload/sintetico.png',cifrada:true,formatoCifrado:'png-rgb-v1',tipo:'application/pdf',longitud:32,clave:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',iv:'AAAAAAAAAAAAAAAA'}}))
+  await assertSucceeds(setDoc(doc(lab,'informesLaboratorio','paciente-sin-cuenta'),{...datos,pacienteId:''}))
+  await assertFails(getDoc(doc(pac,'informesLaboratorio','paciente-sin-cuenta')))
+  await assertFails(updateDoc(doc(lab,'informesLaboratorio','informe-prueba'),{fecha:serverTimestamp(),actualizadoEn:serverTimestamp()}))
   const referencia={prueba:'Prueba sintética',unidad:'U/L',metodo:'Método',muestra:'Muestra',contexto:'general',sexo:'todos',edadUnidad:'anos',min:0,max:'',referencia:'Referencia sintética',fuente:'Fuente sintética',validado:true,actualizadoEn:serverTimestamp()}
   await assertSucceeds(setDoc(doc(lab,'laboratorios',labId,'referencias','prueba'),referencia))
+  await assertSucceeds(getDoc(doc(lab,'laboratorios',labId,'referencias','prueba')))
   await assertFails(getDoc(doc(pac,'laboratorios',labId,'referencias','prueba')))
   await assertFails(setDoc(doc(lab,'laboratorios',labId,'referencias','sin-validar'),{...referencia,validado:false}))
   await assertFails(setDoc(doc(otro,'laboratorios',labId,'referencias','ajena'),referencia))

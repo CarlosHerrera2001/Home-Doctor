@@ -24,7 +24,7 @@ export async function crearInformeLaboratorioPdf(d) {
     pdf.setFontSize(9);pdf.text('Informe de laboratorio',194,16,{align:'right'})
     y=36
   }
-  function nuevaPagina(){pdf.addPage();cabecera()}
+  function nuevaPagina(){pdf.addPage();cabecera();texto(`${d.laboratorio.nombre} · Paciente: ${d.paciente.nombre}`,{tamano:8});texto(`Informe: ${d.id || 'Vista previa'} · ${d.fechaLocal}`,{tamano:8});y+=4}
   function texto(valor,{negrita=false,tamano=10}={}) {
     pdf.setFont('helvetica',negrita?'bold':'normal');pdf.setFontSize(tamano);pdf.setTextColor(25,25,25)
     const lineas=pdf.splitTextToSize(String(valor||'—'),178)
@@ -59,6 +59,11 @@ export async function crearInformeLaboratorioPdf(d) {
       pdf.setFont('helvetica','normal');pdf.setFontSize(9)
       const textos=[fila.prueba,fila.resultado,fila.unidad,fila.referencia].map((t,i)=>pdf.splitTextToSize(String(t||'—'),anchos[i]-2))
       const lineas=Math.max(...textos.map(t=>t.length))
+      pdf.setFontSize(8)
+      const detalle=`Método: ${fila.metodo} · Muestra: ${fila.muestra} · Contexto: ${fila.contexto}`
+      const fuente=fila.referenciaConfiguracion?.fuente
+      const altura=lineas*4.7+8+(pdf.splitTextToSize(detalle,178).length+(fuente?pdf.splitTextToSize(`Referencia validada por el laboratorio: ${fuente}`,178).length:0))*5.1
+      if(altura<210 && y+altura>270){nuevaPagina();tablaCabecera()}
       // También los resultados largos continúan en otra hoja sin recortarse.
       for(let i=0;i<lineas;i++) {
         if(y>267){nuevaPagina();tablaCabecera()}
@@ -76,12 +81,12 @@ export async function crearInformeLaboratorioPdf(d) {
     texto('Los resultados originales del laboratorio se adjuntan a continuación. La portada contiene los datos de emisión en Home Doctor.')
   }
   y+=3;texto('Observaciones generales',{negrita:true});texto(d.observaciones || 'Sin observaciones adicionales.')
-  y+=4;texto('Identificación y autenticidad del documento',{negrita:true,tamano:9});texto(`Emitido por ${d.laboratorio.nombre}, registrado en Home Doctor. Para confirmar el origen y contenido del informe, comuníquese con el laboratorio al ${d.laboratorio.telefono} e indique el código ${d.id || 'de emisión'}. Home Doctor facilita el registro y la entrega del documento; la responsabilidad de los análisis y resultados corresponde al laboratorio emisor.`,{tamano:8})
+  y+=4;texto('Identificación y autenticidad del documento',{negrita:true,tamano:9});texto(`Emitido por ${d.laboratorio.nombre}, registrado en Home Doctor. Para confirmar el origen y contenido del informe, comuníquese con el laboratorio al ${d.laboratorio.telefono} e indique el código ${d.id || 'de emisión'}. El laboratorio registra los resultados y las referencias utilizadas. Home Doctor facilita el registro y la entrega de este documento.`,{tamano:8})
   const total=pdf.getNumberOfPages()
   for(let i=1;i<=total;i++){
     pdf.setPage(i);pdf.setDrawColor(...ROJO);pdf.line(16,282,194,282);pdf.setTextColor(35,35,35);pdf.setFont('helvetica','normal');pdf.setFontSize(8)
     pdf.text('Home Doctor · Documento confidencial · Emitido por el laboratorio',16,288)
-    pdf.text(`${i} / ${total}`,194,288,{align:'right'})
+    pdf.text(d.modo==='pdf'?'Portada':`${i} / ${total}`,194,288,{align:'right'})
   }
   return pdf
 }

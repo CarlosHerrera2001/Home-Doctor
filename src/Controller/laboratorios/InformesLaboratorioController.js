@@ -6,12 +6,12 @@ import { fechaBolivia,FILA_RESULTADO } from '@/Model/laboratorios/referencias'
 import { guardarInformeLaboratorio } from '@/Model/laboratorios/informesLaboratorio'
 import { descargarInformeLaboratorio } from '@/Model/laboratorios/informeLaboratorioPdf'
 export function useReferenciasLaboratorio() {
-  const {usuario}=useAuth(),[referencias,setReferencias]=useState([]),[error,setError]=useState('')
+  const {usuario}=useAuth(),[referencias,setReferencias]=useState([]),[error,setError]=useState(''),[cargando,setCargando]=useState(true)
   useEffect(()=>{
     if(!usuario)return
-    return onSnapshot(collection(db,'laboratorios',usuario.uid,'referencias'),s=>{setReferencias(s.docs.map(d=>({id:d.id,...d.data()})));setError('')},()=>setError('No se pudieron cargar los intervalos.'))
+    return onSnapshot(collection(db,'laboratorios',usuario.uid,'referencias'),s=>{setReferencias(s.docs.map(d=>({id:d.id,...d.data()})));setError('');setCargando(false)},()=>{setError('No se pudieron cargar los intervalos.');setCargando(false)})
   },[usuario])
-  return {referencias,error}
+  return {referencias,error,cargando}
 }
 export function useInformesLaboratorio(paciente=false) {
   const {usuario}=useAuth(),[datos,setDatos]=useState([]),[error,setError]=useState(''),[cargando,setCargando]=useState(true),[ocupado,setOcupado]=useState('')

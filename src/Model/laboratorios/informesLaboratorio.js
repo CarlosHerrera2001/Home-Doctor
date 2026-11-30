@@ -13,6 +13,7 @@ export function eliminarReferenciaLaboratorio(id) {return deleteDoc(doc(db,'labo
 export async function guardarInformeLaboratorio(datos,referencias,archivo,inicial) {
   const uid=auth.currentUser?.uid
   if(!uid)throw new Error('Inicia sesión en tu laboratorio.')
+  if(!inicial && datos.fechaLocal!==fechaBolivia())throw new Error('Cambió la fecha de emisión. Vuelve a abrir el formulario para revisar la edad y las referencias con la fecha actual.')
   const error=validarInformeLaboratorio(datos,referencias);if(error)throw new Error(error)
   const laboratorio=await getDoc(doc(db,'laboratorios',uid))
   if(!laboratorio.exists())throw new Error('No se encontró el perfil de tu laboratorio.')
