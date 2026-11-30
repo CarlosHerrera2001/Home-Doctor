@@ -1,0 +1,24 @@
+.lab-informes { max-width: 1400px; margin: 0 auto; }
+.lab-informes-cabecera { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:24px; }
+.lab-informe-fieldset { border:0; margin:0; padding:0; min-width:0; }
+.lab-informes .card-plain { margin-bottom:22px; padding:26px; border-top:3px solid var(--admin-accent,#802536); }
+.lab-informe-columnas { display:grid; grid-template-columns:1.2fr 1fr; gap:22px; }
+.lab-informes label { display:block; margin-bottom:16px; font-size:14px; font-weight:500; }
+.lab-informes input:not([type=checkbox]),.lab-informes select,.lab-informes textarea { display:block; width:100%; box-sizing:border-box; margin-top:7px; border:1px solid var(--marfil-osc,#e1c2c9); border-radius:10px; padding:12px; background:var(--superficie,#fff); color:var(--texto,#191919); font:inherit; }
+.lab-informes .selector-buscable { max-width:none; margin-bottom:16px; min-width:0; }
+.lab-informes .selector-buscable-campo input { margin:0; padding-right:80px; }
+.lab-informes .selector-buscable label { margin-bottom:7px; }
+.lab-resultado-fila { margin:24px 0; padding:20px; border:1px solid var(--admin-accent,#802536); border-radius:16px; }
+.lab-resultado-titulo { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; }
+.lab-resultado-titulo h3 { margin:0; }
+.lab-resultado-campos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; }
+.lab-referencia-automatica { padding:15px; border-left:3px solid var(--admin-accent,#802536); background:var(--admin-accent-soft,#f9ebee); margin:12px 0; border-radius:8px; }
+.lab-referencia-automatica p { margin:8px 0; }
+.lab-informes .lab-informe-check { display:flex; gap:12px; align-items:flex-start; line-height:1.6; padding:15px 0; }
+.lab-informe-check input { flex-shrink:0; margin-top:5px; accent-color:#802536; width:18px; height:18px; }
+.lab-informe-tarjeta h2 { font-size:19px; }
+.lab-informe-tarjeta details { padding:12px 0; }
+.lab-informe-tarjeta summary { cursor:pointer; color:var(--admin-accent,#802536); font-weight:600; }
+.lab-informe-tarjeta p { overflow-wrap:anywhere; }
+@media(max-width:1000px){.lab-informe-columnas{grid-template-columns:1fr}.lab-resultado-campos{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-informes-cabecera{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.lab-resultado-campos{grid-template-columns:1fr}.lab-informes .card-plain{padding:18px}.lab-resultado-fila{padding:14px}}

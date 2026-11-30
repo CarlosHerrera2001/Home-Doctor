@@ -1,0 +1,3 @@
+import { useParams } from 'react-router-dom'
+import { useContactos } from '@/Controller/chat/useChat'
+export default function ContactoLaboratorio(){const {id}=useParams();const c=useContactos([id])[id];return <div className="card-plain"><h1 className="web-h1">Contacto</h1>{c?.fotoUrl&&<img src={c.fotoUrl} alt="Foto del contacto" style={{width:110,height:110,objectFit:'cover',borderRadius:20}}/>}<h2>{c?.nombre||'Cargando contacto…'}</h2><p>{c?.rol==='profesional'?'Profesional de la salud':'Paciente'}</p><p>La conversación permite brindar información sobre los análisis del laboratorio.</p></div>}

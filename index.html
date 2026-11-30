@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/src/View/css/imagenes/marca/logo-home-doctor.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#922d3b" />
+    <meta name="description" content="Conecta con profesionales de la salud en Home Doctor. Consultas virtuales por chat, llamada o video y pago directo por QR." />
+    <title>Home Doctor · Tu salud, más cerca</title>
+  </head>
+  <body>
+    <script>
+      try { document.documentElement.dataset.tema = localStorage.getItem('escuadron_mapache_tema') === 'oscuro' ? 'oscuro' : 'claro' } catch { document.documentElement.dataset.tema = 'claro' }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/Controller/main.jsx"></script>
+  </body>
+</html>

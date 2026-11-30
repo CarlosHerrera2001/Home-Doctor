@@ -1,0 +1,13 @@
+import { useState } from 'react'
+import { useReservas } from '@/Controller/consultas/useReservas.js'
+import { horasDisponibles } from '@/Model/profesionales/utils/horarios.js'
+import { reprogramarConsulta } from '@/Model/consultas/agenda.js'
+import VentanaModal from '@/View/compartido/componentes/VentanaModal.jsx'
+import { hoyInput } from '@/Model/informes/utils/informes.js'
+export default function ReprogramarCita({consulta,disponibilidad}) {
+  const [abierta,setAbierta]=useState(false),[fecha,setFecha]=useState(''),[hora,setHora]=useState(''),[error,setError]=useState(''),[aviso,setAviso]=useState(''),[guardando,setGuardando]=useState(false)
+  const {reservas,cargando,error:errorAgenda}=useReservas(consulta.doctorId)
+  const horas=horasDisponibles(disponibilidad,fecha).filter(h=>!reservas.some(r=>r.fecha===fecha&&r.hora===h))
+  async function guardar(e){e.preventDefault();setGuardando(true);setError('');try{await reprogramarConsulta(consulta.id,fecha,hora);setAbierta(false);setAviso('Cita reprogramada. Tu pago y su estado de aprobación se conservan.')}catch(err){setError(err.message||'No se pudo reprogramar.')}finally{setGuardando(false)}}
+  return <><button type="button" className="btn btn-outline btn-auto" style={{marginTop:12}} onClick={()=>{setFecha('');setHora('');setError('');setAbierta(true)}}>Reprogramar cita</button>{aviso&&<p role="status" className="web-sub">{aviso}</p>}{abierta&&<VentanaModal cerrar={()=>!guardando&&setAbierta(false)}><form className="modal-tarjeta" onSubmit={guardar}><h2 className="modal-titulo">Reprogramar mi cita</h2><p className="modal-sub">El pago se conserva. Elige otro bloque de una hora disponible del mismo doctor. No se realizan devoluciones.</p><label className="campo-label" htmlFor="reprog-fecha">Nueva fecha</label><input id="reprog-fecha" type="date" min={hoyInput()} required value={fecha} onChange={e=>{setFecha(e.target.value);setHora('')}}/><label className="campo-label" htmlFor="reprog-hora">Nueva hora</label><select id="reprog-hora" required value={hora} onChange={e=>setHora(e.target.value)} disabled={!fecha||cargando}><option value="">Elige un horario</option>{horas.map(h=><option key={h}>{h}</option>)}</select>{fecha&&!cargando&&!horas.length&&<p>No hay horarios disponibles para esta fecha.</p>}{(error||errorAgenda)&&<p role="alert" className="registro-error">{error||errorAgenda}</p>}<div style={{display:'flex',gap:10,marginTop:18}}><button type="button" className="btn btn-outline" disabled={guardando} onClick={()=>setAbierta(false)}>Cancelar</button><button type="submit" className="btn btn-primary" disabled={guardando||!hora||!!errorAgenda}>{guardando?'Reprogramando…':'Confirmar nuevo horario'}</button></div></form></VentanaModal>}</>
+}

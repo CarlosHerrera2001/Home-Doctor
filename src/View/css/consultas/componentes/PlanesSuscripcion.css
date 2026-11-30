@@ -1,0 +1,20 @@
+.planes-suscripcion { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.plan-membresia { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 18px; border-radius: 18px; border: 2px solid var(--marfil-osc); background: var(--superficie); color: var(--texto); }
+.plan-membresia.seleccionado { border-color: var(--admin-accent); box-shadow: 0 0 0 2px var(--admin-accent-soft); }
+.plan-insignia { align-self: flex-start; padding: 6px 9px; border-radius: 20px; background: var(--admin-accent-soft); color: var(--admin-accent-dark); font-size: 11px; font-weight: 700; }
+.plan-membresia h3 { margin: 18px 0 10px; font: 600 20px var(--sans); }
+.plan-precio { font-size: clamp(23px, 2.6vw, 32px); font-weight: 700; line-height: 1.25; }
+.plan-periodo { margin: 6px 0 12px; color: var(--gris); font-size: 12px; }
+.plan-ahorro { min-height: 44px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.plan-ahorro s { color: var(--gris); }
+.plan-ahorro span { color: var(--admin-accent-dark); font-weight: 600; }
+.plan-membresia ul { margin: 14px 0 24px; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--marfil-osc); font-size: 12px; line-height: 1.6; }
+.plan-membresia li { display: flex; gap: 7px; margin-bottom: 9px; }
+.plan-membresia li::before { content: '✓'; color: var(--admin-accent-dark); font-weight: 700; }
+.plan-membresia .plan-elegir { margin-top: auto; background: var(--admin-accent-soft); color: var(--admin-accent-dark); }
+.plan-membresia.seleccionado .plan-elegir { background: var(--admin-accent); color: #fff; }
+.plan-membresia.destacado .plan-insignia { background: var(--admin-accent); color: #fff; }
+:root[data-tema="oscuro"] .plan-membresia { background: #151515; border-color: #ffffff66; }
+:root[data-tema="oscuro"] .plan-membresia.seleccionado { border-color: #e2c06f; }
+:root[data-tema="oscuro"] .plan-membresia.destacado .plan-insignia { background: #e2c06f; color: #111; }
+@media (max-width: 1000px) { .planes-suscripcion { grid-template-columns: 1fr; } }

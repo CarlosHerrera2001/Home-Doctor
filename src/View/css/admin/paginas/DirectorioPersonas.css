@@ -1,0 +1,20 @@
+.directorio-personas { max-width: 1600px; margin: 0 auto; }
+.directorio-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 340px)); gap: 18px; margin: 20px 0; }
+.directorio-persona { background: var(--blanco); border: 2px solid #802536; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; min-width: 0; box-shadow: 0 6px 18px #80253612; }
+.directorio-identidad { display: flex; gap: 14px; align-items: flex-start; }
+.directorio-identidad > div:last-child { min-width: 0; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.directorio-identidad .rank-meta { font-weight: 400; line-height: 1.7; margin-top: 4px; }
+.directorio-foto { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; background: var(--admin-accent-soft); color: var(--admin-accent-dark); display: grid; place-items: center; overflow: hidden; border: 1px solid var(--marfil-osc); font: 700 24px var(--sans); }
+.directorio-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.directorio-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 12px; margin-top: 14px; border-top: 1px solid var(--marfil-osc); }
+.directorio-acciones > .status-pill { flex-basis: 100%; width: fit-content; margin-bottom: 5px; white-space: normal; }
+.directorio-acciones .mini-btn { flex: 1 1 auto; min-height: 36px; border-radius: 7px; font-size: 12px; }
+.directorio-acciones > .mini-btn:first-of-type { background: var(--admin-accent-soft); color: var(--admin-accent-dark); border-color: transparent; }
+.directorio-detalle-foto { margin-bottom: 18px; }
+.directorio-foto-grande { width: 112px; height: 112px; border-radius: 22px; font-size: 36px; }
+.directorio-personas .spec-group { margin-top: 24px; }
+.modal-tarjeta { overflow-wrap: anywhere; }
+:root[data-tema="oscuro"] .directorio-persona { border-color: #802536; }
+.directorio-acciones .mini-btn.danger { border-color: #802536; color: var(--admin-accent-dark); }
+.directorio-acciones > .mini-btn:first-of-type { background: #802536; color: #fff; border-color: #802536; }
+@media (max-width: 600px) { .directorio-personas .admin-metric-grid { grid-template-columns: 1fr 1fr !important; } .directorio-personas > .web-h1 { flex-wrap: wrap; gap: 12px; } }

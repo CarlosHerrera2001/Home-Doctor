@@ -1,0 +1,43 @@
+.roles-pantalla { max-width: 1440px; margin: 0 auto; }
+.roles-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px; border-radius: 22px; background: #652331; color: #fff; }
+.roles-cabecera .admin-eyebrow { color: #edc7cf; font-size: 10px; margin-bottom: 10px; }
+.roles-cabecera h1 { font: 600 30px/1.2 var(--sans); color: #fff; }
+.roles-cabecera p { font-size: 13px; color: #f2dfe4; margin: 10px 0 0; }
+.roles-acceso { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #ffffff50; border-radius: 12px; font-size: 12px; }
+.roles-resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+.roles-resumen > div { background: var(--blanco); border: 1px solid var(--marfil-osc); border-radius: 15px; padding: 16px 20px; display: flex; gap: 14px; align-items: center; color: var(--admin-accent-dark); }
+.roles-resumen span { font-size: 12px; color: var(--gris); }
+.roles-resumen strong { display: block; font-size: 24px; color: var(--texto); }
+.roles-navegacion { display: flex; gap: 8px; border-bottom: 1px solid var(--marfil-osc); margin: 20px 0; padding-bottom: 12px; }
+.roles-navegacion button { background: transparent; border: 1px solid var(--marfil-osc); border-radius: 10px; padding: 11px 18px; font: 600 13px var(--sans); color: var(--gris); cursor: pointer; }
+.roles-navegacion button.activa { background: #802536; border-color: #802536; color: #fff; }
+.roles-seccion-titulo { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 22px 0 16px; }
+.roles-seccion-titulo h2 { font: 600 20px var(--sans); }
+.roles-seccion-titulo p { color: var(--gris); font-size: 12px; margin: 6px 0 0; }
+.roles-equipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 380px)); gap: 18px; }
+.roles-persona { background: var(--blanco); border: 2px solid #802536; border-radius: 22px; padding: 20px; }
+.roles-persona-identidad { display: flex; align-items: center; gap: 12px; }
+.roles-persona-identidad > div:last-child { min-width: 0; }
+.roles-persona h3 { font: 600 16px/1.4 var(--sans); }
+.roles-persona-identidad p { font-size: 12px; color: var(--gris); overflow-wrap: anywhere; margin: 5px 0 0; }
+.roles-etiquetas { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 10px; }
+.roles-rol { background: var(--admin-accent-soft); color: var(--admin-accent-dark); border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 600; }
+.roles-fecha { color: var(--gris); font-size: 11px; }
+.roles-persona-pie { border-top: 1px solid var(--marfil-osc); padding-top: 14px; margin-top: 14px; }
+.roles-persona-pie span { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; color: var(--gris); }
+.roles-persona-pie button { width: 100%; min-height: 36px; }
+.roles-permisos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.roles-permiso { padding: 22px; border: 1px solid var(--marfil-osc); border-top: 3px solid #802536; border-radius: 18px; background: var(--blanco); }
+.roles-permiso h2 { font: 600 19px var(--sans); margin: 16px 0 8px; }
+.roles-permiso p { color: var(--gris); font-size: 12px; line-height: 1.5; }
+.roles-permiso ul { padding: 14px 0 0; border-top: 1px solid var(--marfil-osc); list-style: none; margin-top: 16px; }
+.roles-permiso li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.6; margin-bottom: 12px; }
+.roles-permiso li .dt-icon { flex-shrink: 0; color: var(--admin-accent-dark); margin-top: 3px; }
+.roles-nota { display: flex; gap: 8px; color: var(--gris); font-size: 11px; line-height: 1.6; margin: 16px 0; }
+.roles-permisos > .roles-nota { grid-column: 1 / -1; }
+.roles-modal-acciones { display: flex; gap: 10px; margin-top: 20px; }
+.roles-formulario .campo-label { text-transform: none; letter-spacing: 0; }
+:root[data-tema="oscuro"] .roles-cabecera { background: #171012; border: 1px solid #802536; }
+:root[data-tema="oscuro"] .roles-resumen > div, :root[data-tema="oscuro"] .roles-permiso { border-color: #ffffff66; }
+@media (max-width: 1100px) { .roles-permisos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .roles-cabecera, .roles-seccion-titulo { flex-direction: column; align-items: flex-start; } .roles-resumen, .roles-permisos { grid-template-columns: 1fr; } .roles-cabecera { padding: 20px; } .roles-navegacion button { padding: 10px 12px; } }

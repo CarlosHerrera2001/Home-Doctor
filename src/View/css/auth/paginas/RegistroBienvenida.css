@@ -1,0 +1,155 @@
+.registro-bienvenida { min-height: 100dvh; padding: 24px clamp(20px, 5vw, 80px); background: var(--marfil); color: var(--texto); }
+.registro-bienvenida-nav, .registro-bienvenida-pie { max-width: 1240px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.registro-bienvenida-nav { padding-bottom: 22px; border-bottom: 1px solid var(--marfil-osc); }
+.registro-bienvenida-marca { display: flex; align-items: center; gap: 12px; color: var(--texto); text-decoration: none; font: 600 19px var(--display); }
+.registro-bienvenida-marca small { display: block; margin-top: 3px; font: 11px var(--sans); color: var(--gris); letter-spacing: .7px; }
+.registro-bienvenida-acceso { display: flex; align-items: center; gap: 12px; color: var(--gris); font-size: 12px; text-decoration: none; }
+.registro-bienvenida-acceso strong { display: inline-flex; align-items: center; gap: 8px; color: var(--admin-accent-dark); border: 1px solid var(--marfil-osc); border-radius: 24px; padding: 10px 16px; }
+.registro-eleccion { max-width: 1240px; margin: 30px auto 24px; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 4vw, 58px); align-items: stretch; }
+.registro-eleccion-presentacion { position: relative; overflow: hidden; display: flex; flex-direction: column; background: #652331; color: #fff; border-radius: 26px; padding: clamp(26px, 3vw, 42px); }
+.registro-eleccion-presentacion::before { content: ''; position: absolute; width: 420px; height: 420px; border: 1px solid #ffffff16; border-radius: 50%; top: 200px; right: -160px; pointer-events: none; }
+.registro-eleccion-etiqueta { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 1.6px; color: #f4cdd5; }
+.registro-eleccion-etiqueta > span { width: 6px; height: 6px; border-radius: 50%; background: #e2c06f; }
+.registro-eleccion-presentacion h1 { position: relative; font: 500 clamp(30px, 3.4vw, 48px)/1.15 var(--display); letter-spacing: -.8px; margin: 24px 0 16px; }
+.registro-eleccion-presentacion h1 em { color: #f4d99c; font-weight: 500; }
+.registro-eleccion-presentacion > p { max-width: 360px; margin: 0; font-size: 14px; line-height: 1.75; color: #f7e7eb; }
+.registro-eleccion-mascota { position: relative; flex: 1; min-height: 230px; display: flex; align-items: center; justify-content: center; margin: 14px 0; }
+.registro-eleccion-mascota .mapache-saludo { width: clamp(180px, 18vw, 230px); }
+.registro-eleccion-mascota > span { position: absolute; right: 0; top: 26px; max-width: 125px; padding: 11px 14px; border-radius: 15px 15px 15px 3px; background: #fff; color: #652331; font-size: 12px; font-weight: 600; transform: rotate(4deg); box-shadow: 0 8px 22px #00000020; }
+.registro-eleccion-sello { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid #ffffff50; }
+.registro-eleccion-sello > svg { color: #e2c06f; flex-shrink: 0; }
+.registro-eleccion-sello strong, .registro-eleccion-sello span { display: block; }
+.registro-eleccion-sello strong { font-size: 12px; }
+.registro-eleccion-sello span { font-size: 11px; margin-top: 4px; color: #f4cdd5; }
+.registro-eleccion-opciones { padding-block: 8px; }
+.registro-eleccion-pasos { display: flex; align-items: center; gap: 10px; font-size: 10px; color: var(--gris); }
+.registro-eleccion-pasos > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.registro-eleccion-pasos b { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--marfil-osc); font-size: 10px; }
+.registro-eleccion-pasos .actual { color: var(--admin-accent-dark); font-weight: 600; }
+.registro-eleccion-pasos .actual b { background: var(--admin-accent); border-color: var(--admin-accent); color: #fff; }
+.registro-eleccion-pasos i { height: 1px; flex: 1; background: var(--marfil-osc); }
+.registro-eleccion-cabecera { margin: 30px 0 24px; }
+.registro-eleccion-cabecera > span { color: var(--admin-accent-dark); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; }
+.registro-eleccion-cabecera h2 { font: 500 clamp(24px, 2.4vw, 34px)/1.2 var(--display); margin: 10px 0; letter-spacing: -.5px; }
+.registro-eleccion-cabecera p { font-size: 13px; color: var(--gris); margin: 0; }
+.registro-rol { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 16px; padding: 24px; border: 1px solid var(--marfil-osc); border-radius: 20px; background: var(--superficie); text-decoration: none; color: var(--texto); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.registro-rol-icono { display: grid; place-items: center; flex: 0 0 54px; height: 54px; border-radius: 16px; background: var(--admin-accent-soft); color: var(--admin-accent-dark); }
+.registro-rol-profesional .registro-rol-icono { background: #652331; color: #fff; }
+.registro-rol-contenido { flex: 1; min-width: 0; }
+.registro-rol-etiqueta { font-size: 9px; font-weight: 600; letter-spacing: 1px; color: var(--admin-accent-dark); }
+.registro-rol h3 { font: 600 21px/1.3 var(--sans); margin: 7px 0 8px; }
+.registro-rol p { font-size: 12px; line-height: 1.6; margin: 0; color: var(--gris); }
+.registro-rol ul { display: flex; flex-wrap: wrap; gap: 9px 15px; padding: 0; margin: 15px 0 18px; list-style: none; }
+.registro-rol li { display: flex; align-items: center; gap: 5px; color: var(--gris); font-size: 10px; }
+.registro-rol li svg { color: var(--admin-accent-dark); flex-shrink: 0; }
+.registro-rol-continuar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--marfil-osc); font-size: 12px; font-weight: 600; color: var(--admin-accent-dark); }
+.registro-eleccion-nota { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 11px; color: var(--gris); margin: 20px 0 0; line-height: 1.6; }
+.registro-eleccion-nota svg { flex-shrink: 0; }
+.registro-bienvenida-pie { padding-block: 14px 24px; font-size: 11px; color: var(--gris); }
+.registro-bienvenida-pie a { display: flex; align-items: center; gap: 7px; color: var(--gris); text-decoration: none; }
+@media (hover: hover) { .registro-rol:hover { transform: translateY(-3px); border-color: var(--admin-accent); box-shadow: 0 10px 24px #65233114; } }
+:root[data-tema="oscuro"] .registro-eleccion-presentacion { background: #171012; border: 1px solid #802536; }
+:root[data-tema="oscuro"] .registro-rol { border-color: #ffffff66; }
+:root[data-tema="oscuro"] .registro-rol:hover { border-color: #e2c06f; }
+:root[data-tema="oscuro"] .registro-eleccion-pasos .actual { color: #e2c06f; }
+@media (max-width: 900px) {
+  .registro-eleccion { grid-template-columns: 1fr; max-width: 650px; }
+  .registro-eleccion-presentacion { min-height: 300px; padding-right: 220px; }
+  .registro-eleccion-presentacion h1 { font-size: 32px; }
+  .registro-eleccion-mascota { position: absolute; width: 190px; right: 16px; bottom: 10px; min-height: 0; margin: 0; }
+  .registro-eleccion-mascota .mapache-saludo { width: 180px; }
+  .registro-eleccion-mascota > span { display: none; }
+  .registro-eleccion-sello { margin-top: 20px; }
+}
+@media (max-width: 560px) {
+  .registro-bienvenida { padding: 18px 18px 60px; }
+  .registro-bienvenida-marca { font-size: 15px; gap: 8px; }
+  .registro-bienvenida-marca img { width: 34px; height: 34px; }
+  .registro-bienvenida-acceso { font-size: 0; }
+  .registro-bienvenida-acceso strong { font-size: 11px; padding: 9px 10px; }
+  .registro-eleccion { margin-top: 20px; gap: 20px; }
+  .registro-eleccion-presentacion { min-height: 0; padding: 26px; }
+  .registro-eleccion-presentacion h1 { font-size: 32px; padding-right: 65px; }
+  .registro-eleccion-presentacion > p { padding-right: 40px; font-size: 12px; }
+  .registro-eleccion-mascota { width: 90px; right: 5px; bottom: 68px; }
+  .registro-eleccion-mascota .mapache-saludo { width: 90px; }
+  .registro-eleccion-etiqueta { font-size: 8px; letter-spacing: 1px; }
+  .registro-rol { padding: 20px 16px; gap: 12px; }
+  .registro-rol-icono { flex-basis: 40px; height: 40px; border-radius: 12px; }
+  .registro-rol h3 { font-size: 18px; }
+  .registro-bienvenida-pie { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .registro-rol { transition: none; } .registro-rol:hover { transform: none; } }
+
+/* Elección de perfil en una sola ventana. El contenido decorativo cede espacio primero. */
+.registro-bienvenida {
+  height: 100vh; height: 100dvh; min-height: 0;
+  display: flex; flex-direction: column;
+  padding: clamp(12px, 2vh, 24px) clamp(18px, 4vw, 70px);
+}
+.registro-bienvenida-nav { width: 100%; flex: 0 0 auto; padding-bottom: 12px; }
+.registro-eleccion {
+  width: 100%; flex: 1 1 0; min-height: 0;
+  margin: clamp(12px, 2vh, 24px) auto 12px;
+}
+.registro-eleccion-presentacion { min-height: 0; padding: clamp(22px, 3vh, 36px); }
+.registro-eleccion-presentacion h1 { font-size: clamp(28px, 4.6vh, 46px); margin: 16px 0 12px; }
+.registro-eleccion-presentacion > p { font-size: 13px; line-height: 1.6; }
+.registro-eleccion-mascota { min-height: 0; margin: 8px 0; }
+.registro-eleccion-mascota .mapache-saludo { height: 100%; max-height: 300px; width: min(100%, 240px); }
+.registro-eleccion-mascota .mapache-saludo svg { height: 100%; width: 100%; }
+.registro-eleccion-sello { padding-top: 12px; flex-shrink: 0; }
+.registro-eleccion-opciones { display: flex; flex-direction: column; min-height: 0; padding: 0; }
+.registro-eleccion-pasos, .registro-eleccion-cabecera, .registro-eleccion-nota { flex-shrink: 0; }
+.registro-eleccion-cabecera { margin: clamp(12px, 2vh, 24px) 0 16px; }
+.registro-eleccion-cabecera h2 { font-size: clamp(24px, 3.5vh, 32px); }
+.registro-rol { flex: 1 1 0; min-height: 0; padding: clamp(16px, 2.4vh, 24px); margin-bottom: 12px; }
+.registro-rol-contenido { height: 100%; display: flex; flex-direction: column; }
+.registro-rol h3 { font-size: clamp(18px, 2.7vh, 21px); }
+.registro-rol ul { margin: 12px 0; }
+.registro-rol-continuar { margin-top: auto; padding-top: 10px; flex-shrink: 0; }
+.registro-eleccion-nota { margin: 2px 0 0; }
+.registro-bienvenida-pie { width: 100%; flex: 0 0 auto; padding: 6px 155px 6px 0; }
+@media (max-height: 760px) {
+  .registro-eleccion-cabecera { margin: 12px 0; }
+  .registro-eleccion-cabecera h2 { margin: 6px 0; }
+  .registro-rol { gap: 12px; padding: 16px; }
+  .registro-rol-icono { flex-basis: 42px; height: 42px; }
+  .registro-rol h3 { margin: 4px 0; }
+  .registro-rol ul { gap: 6px 12px; margin: 9px 0; }
+  .registro-rol-continuar { padding-top: 8px; }
+  .registro-eleccion-mascota > span { display: none; }
+}
+@media (max-width: 900px) {
+  .registro-eleccion { display: flex; max-width: 650px; }
+  .registro-eleccion-presentacion { display: none; }
+  .registro-eleccion-opciones { width: 100%; }
+  .registro-bienvenida-pie { padding-right: 150px; }
+  .registro-bienvenida-pie > span { display: none; }
+}
+@media (max-height: 640px) {
+  .registro-bienvenida-nav { padding-bottom: 8px; }
+  .registro-bienvenida-marca img { width: 32px; height: 32px; }
+  .registro-eleccion { margin-top: 12px; }
+  .registro-rol ul, .registro-eleccion-pasos, .registro-eleccion-mascota > span { display: none; }
+  .registro-rol-continuar { margin-top: 10px; }
+  .registro-eleccion-presentacion > p { font-size: 12px; }
+  .registro-eleccion-nota { font-size: 10px; }
+}
+@media (max-width: 560px) {
+  .registro-eleccion { margin-top: 16px; gap: 0; }
+  .registro-eleccion-cabecera { margin-top: 12px; }
+  .registro-rol { padding: 16px 12px; }
+  .registro-bienvenida-marca small { display: none; }
+}
+@media (max-height: 380px) {
+  .registro-bienvenida { height: auto; min-height: 100dvh; }
+  .registro-eleccion { flex: none; min-height: 320px; }
+}
+
+/* Tres tipos de cuenta dentro del espacio disponible. */
+.registro-eleccion-opciones{min-height:0;overflow-y:auto;padding-right:6px}
+.registro-rol{padding:16px 18px}
+.registro-rol ul{display:none}
+.registro-rol-continuar{margin-top:8px}
+@media(min-width:1000px) and (min-height:700px){.registro-rol{padding:18px 22px}}

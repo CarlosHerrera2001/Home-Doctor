@@ -1,0 +1,66 @@
+.admin-shell:has(.buscar-directorio) { height: 100vh; height: 100dvh; min-height: 0; }
+.admin-main:has(.buscar-directorio) { min-height: 0; }
+.admin-shell .admin-content:has(> .buscar-directorio) { display: flex; flex: 1 1 0; min-height: 0; padding: 18px 24px 14px; }
+.buscar-directorio { width: 100%; min-height: 0; display: flex; flex-direction: column; max-width: 1420px; margin: 0 auto; }
+.buscar-directorio-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; flex-shrink: 0; }
+.buscar-directorio-cabecera > div > span { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; color: var(--admin-accent-dark); }
+.buscar-directorio-cabecera h1 { font: 600 clamp(22px, 2.4vw, 30px)/1.2 var(--sans); letter-spacing: -.7px; margin: 7px 0 0; }
+.buscar-directorio-sello { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--gris); }
+.buscar-filtros { flex-shrink: 0; position: relative; z-index: 5; padding: 16px 18px; border: 1px solid var(--marfil-osc); background: var(--superficie); border-radius: 18px; box-shadow: 0 4px 16px #00000004; }
+.buscar-filtros-principales { display: grid; grid-template-columns: 1.2fr 1fr 1fr; align-items: end; gap: 16px; }
+.buscar-filtros-principales .filtros-carrera-especialidad { display: contents; }
+.buscar-filtros-principales .selector-buscable { margin-bottom: 0; max-width: none; }
+.buscar-filtros label, .buscar-filtros .selector-buscable > label { display: block; margin: 0 0 6px; font-size: 11px; color: var(--gris); font-weight: 500; }
+.buscar-nombre > div { display: flex; align-items: center; gap: 8px; border: 1px solid var(--marfil-osc); border-radius: 10px; padding-left: 12px; color: var(--gris); background: var(--blanco); }
+.buscar-filtros .buscar-nombre input { width: 100%; border: 0; background: transparent; padding: 11px 10px 11px 0; margin: 0; font-size: 13px; }
+.buscar-filtros .selector-buscable input { padding-top: 11px; padding-bottom: 11px; font-size: 13px; }
+.buscar-filtros-adicionales { margin-top: 13px; border-top: 1px solid var(--marfil-osc); padding-top: 11px; }
+.buscar-filtros-adicionales summary { display: flex; align-items: center; gap: 9px; width: fit-content; min-height: 42px; padding: 10px 15px; border: 1px solid var(--admin-accent); border-radius: 11px; background: var(--admin-accent); color: #fff; cursor: pointer; font-size: 12px; font-weight: 600; list-style: none; box-shadow: 0 3px 9px #00000012; transition: background .18s, box-shadow .18s; }
+.buscar-filtros-adicionales summary:hover { background: #652331; box-shadow: 0 4px 12px #00000020; }
+.buscar-filtros-adicionales[open] summary { background: #652331; }
+.buscar-filtros-adicionales summary::-webkit-details-marker { display: none; }
+.buscar-filtros-adicionales summary::after { content: '+'; font-size: 17px; }
+.buscar-filtros-adicionales[open] summary::after { content: '−'; }
+.buscar-filtros-adicionales summary > span { font-size: 10px; color: #fff; font-weight: 400; margin-left: 8px; }
+.buscar-filtros-adicionales summary:focus-visible { outline: 2px solid var(--admin-accent-dark); outline-offset: 3px; }
+:root[data-tema="oscuro"] .buscar-filtros-adicionales summary { border-color: #e2c06f; }
+.buscar-filtros-secundarios { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1fr; align-items: center; gap: 18px; margin-top: 12px; }
+.buscar-filtros-secundarios select { font-size: 12px; padding: 9px 10px; }
+.buscar-precio input { width: 100%; accent-color: var(--admin-accent); }
+.buscar-precio > span { font-size: 9px; color: var(--gris); }
+.buscar-filtros .buscar-disponible { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 11px; color: var(--texto); cursor: pointer; }
+.buscar-disponible input { accent-color: var(--admin-accent); width: 16px; height: 16px; }
+.buscar-resultados-barra { display: flex; flex-shrink: 0; align-items: center; gap: 16px; margin: 14px 0; }
+.buscar-resultados-barra h2 { font: 600 15px var(--sans); margin: 0; }
+.buscar-resultados-barra > button { background: transparent; border: 0; color: var(--admin-accent-dark); font: 500 11px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.buscar-resultados-barra > div { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.buscar-resultados-barra label { font-size: 10px; color: var(--gris); white-space: nowrap; }
+.buscar-resultados-barra select { width: auto; font-size: 11px; padding: 8px 12px; }
+.buscar-resultados-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 2px 6px 5px 2px; scrollbar-width: thin; scrollbar-color: var(--admin-accent) transparent; }
+.buscar-tarjetas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); align-items: start; gap: 16px; }
+.admin-shell .buscar-tarjetas-grid .doc-card { min-width: 0; margin: 0; padding: 20px; min-height: 260px; gap: 12px; background: var(--superficie); border: 1px solid var(--marfil-osc); border-radius: 18px; }
+.buscar-tarjetas-grid .doc-card .avatar { width: 80px !important; height: 80px !important; margin-top: 0 !important; border-radius: 20px; object-fit: cover; }
+.admin-shell .buscar-tarjetas-grid .doc-name { font-size: 17px; line-height: 1.4; }
+.buscar-tarjetas-grid .doc-spec { font-size: 12px; }
+.buscar-vacio { height: 100%; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+.buscar-vacio > div { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--admin-accent-soft); color: var(--admin-accent-dark); margin-bottom: 14px; }
+.buscar-vacio h3 { font: 600 21px var(--sans); margin: 0 0 10px; }
+.buscar-vacio p { max-width: 380px; color: var(--gris); font-size: 12px; line-height: 1.7; margin: 0 0 16px; }
+.buscar-vacio button { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 0; border-radius: 11px; background: var(--admin-accent); color: #fff; font: 500 12px var(--sans); cursor: pointer; }
+:root[data-tema="oscuro"] .buscar-filtros, :root[data-tema="oscuro"] .buscar-tarjetas-grid .doc-card { border-color: #ffffff66; }
+@media (max-width: 1100px) { .buscar-directorio-sello { display: none; } .buscar-filtros-principales { gap: 10px; } }
+@media (max-width: 700px) {
+  .admin-shell .admin-content:has(> .buscar-directorio) { padding: 12px 14px; }
+  .buscar-directorio-cabecera { margin-bottom: 12px; }
+  .buscar-directorio-cabecera h1 { font-size: 22px; }
+  .buscar-filtros { padding: 12px; }
+  .buscar-filtros-principales { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .buscar-nombre { grid-column: 1 / -1; }
+  .buscar-filtros-secundarios { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .buscar-filtros-adicionales summary > span { display: none; }
+  .buscar-resultados-barra { gap: 10px; flex-wrap: wrap; }
+  .buscar-resultados-barra > div { gap: 5px; }
+  .buscar-resultados-barra label { display: none; }
+  .buscar-tarjetas-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+@media (max-height: 600px) { .buscar-directorio-cabecera h1 { font-size: 22px; } .buscar-directorio-cabecera { margin-bottom: 10px; } }

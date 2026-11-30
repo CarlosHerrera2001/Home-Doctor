@@ -1,0 +1,40 @@
+/* Modelo común de tarjetas: basado en el directorio de usuarios y doctores. */
+:root { --tarjeta-ancho: 340px; --tarjeta-radio: 22px; --tarjeta-borde: #802536; --tarjeta-alto: 210px; }
+.admin-shell :is(.directorio-tarjetas, .roles-equipo, .catalogo-tarjetas, .buscar-tarjetas-grid),
+.admin-shell .web-grid:has(> .doc-card),
+.admin-shell .web-grid:has(> div.card-plain.admin-list-card) {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), var(--tarjeta-ancho))) !important;
+  gap: 18px; align-items: stretch;
+}
+.admin-shell :is(.directorio-persona, .roles-persona, .catalogo-tarjeta, .doc-card),
+.admin-shell .web-grid > div.card-plain.admin-list-card {
+  width: 100%; min-width: 0; min-height: var(--tarjeta-alto); height: auto; margin: 0;
+  padding: 18px; border: 2px solid var(--tarjeta-borde); border-radius: var(--tarjeta-radio);
+  background: var(--blanco); box-shadow: 0 6px 18px #80253612; overflow-wrap: anywhere;
+}
+.admin-shell :is(.directorio-persona, .roles-persona, .catalogo-tarjeta),
+.admin-shell .web-grid > div.card-plain.admin-list-card { display: flex; flex-direction: column; }
+.admin-shell :is(.directorio-acciones, .roles-persona-pie, .catalogo-tarjeta-acciones) { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--marfil-osc); }
+.admin-shell :is(.directorio-identidad, .roles-persona-identidad, .catalogo-tarjeta-datos) { margin-bottom: 14px; }
+.admin-shell :is(.directorio-foto:not(.directorio-foto-grande), .admin-avatar-row) { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; object-fit: cover; }
+.admin-shell :is(.directorio-persona, .roles-persona, .catalogo-tarjeta) .mini-btn { min-height: 36px; border-radius: 9px; font-size: 12px; }
+.admin-shell .catalogo-tarjeta-acciones > .mini-btn:first-child { background: #802536; color: #fff; border-color: #802536; }
+.admin-shell .web-grid > div.card-plain.admin-list-card > div:first-child { flex-wrap: wrap; gap: 10px; }
+.admin-shell .web-grid > div.card-plain.admin-list-card > .btn-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; margin-top: auto; padding-top: 12px; }
+.admin-shell .web-grid > div.card-plain.admin-list-card .btn { padding: 9px 10px; font-size: 11px; min-width: 0; border-radius: 9px; }
+.admin-shell .doc-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px 14px; align-content: start; cursor: pointer; }
+.admin-shell .doc-card .avatar { grid-column: 1; width: 64px !important; height: 64px !important; margin-top: 0 !important; border-radius: 10px; object-fit: cover; }
+.admin-shell .doc-card .avatar-vacia { display: grid; place-items: center; color: var(--admin-accent-dark); background: var(--admin-accent-soft); font-weight: 700; font-size: 24px; }
+.admin-shell .doc-card-datos { grid-column: 2; margin-top: 0 !important; min-width: 0; padding-right: 15px; }
+.admin-shell .doc-card .doc-name { font: 600 15px/1.4 var(--sans); }
+.admin-shell .doc-card .doc-spec { font-size: 12px; line-height: 1.5; margin-top: 5px; }
+.admin-shell .doc-card .doc-meta, .admin-shell .doc-card .doc-status { font-size: 11px; line-height: 1.5; }
+.admin-shell .doc-card .fav-heart { top: 10px; right: 9px; }
+.admin-shell .doc-card .rank-badge { top: -9px; left: 16px; }
+.admin-shell .doc-card-pie { grid-column: 1 / -1; border-top: 1px solid var(--marfil-osc); padding-top: 12px; margin-top: 4px; }
+.admin-shell .doc-card-pie .btn { background: #802536; border: 1px solid #802536; color: #fff; border-radius: 9px; width: 100%; padding: 9px 14px; min-height: 36px; font-size: 12px; }
+.admin-shell :is(.admin-metric-card, .admin-feature-card, .rank-card) { border-radius: var(--tarjeta-radio); border: 2px solid var(--tarjeta-borde); }
+@media (max-width: 600px) { :root { --tarjeta-alto: 200px; } }
+:root .admin-shell .buscar-tarjetas-grid .doc-card { border: 2px solid var(--tarjeta-borde); border-radius: var(--tarjeta-radio); padding: 18px; min-height: var(--tarjeta-alto); gap: 12px 14px; }
+:root[data-tema="oscuro"] .admin-shell :is(.directorio-persona, .roles-persona, .catalogo-tarjeta, .doc-card),
+:root[data-tema="oscuro"] .admin-shell .web-grid > div.card-plain.admin-list-card { border-color: var(--tarjeta-borde); }

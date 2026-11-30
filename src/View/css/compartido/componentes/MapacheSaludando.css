@@ -1,0 +1,24 @@
+.landing .landing-cta-con-mascota { flex-wrap: nowrap; gap: 28px; }
+.landing .landing-cta-con-mascota::after { content: none; }
+.landing-cta-copy { flex: 1 1 0; min-width: 0; }
+.landing .mapache-saludo { flex: 0 0 clamp(205px, 26vw, 310px); width: clamp(205px, 26vw, 310px); pointer-events: none; }
+.mapache-saludo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mapache-saludo.cuenta-consejo-mascota svg,
+.mapache-saludo.mascota-vacio-saludo svg { height: 100%; }
+.mapache-saludo-mano {
+  transform-box: view-box;
+  transform-origin: 926px 763px;
+  animation: mapache-saludar 3.8s ease-in-out infinite;
+}
+@keyframes mapache-saludar {
+  0%, 58%, 100% { transform: rotate(0deg); }
+  8%, 24%, 40% { transform: rotate(-15deg); }
+  16%, 32%, 48% { transform: rotate(12deg); }
+}
+@media (max-width: 720px) {
+  .landing .landing-cta-con-mascota { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .landing .mapache-saludo { flex: none; width: min(245px, 80%); align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapache-saludo-mano { animation: none; transform: none; }
+}

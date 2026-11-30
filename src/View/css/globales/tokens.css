@@ -1,0 +1,41 @@
+:root {
+  --onyx:var(--em-fg-0f1417);
+  
+  --oro:var(--em-accent-9d2235);
+  --oro-rgb:167, 53, 71;
+  --oro-claro:var(--em-accent-dd6577);
+  --marfil:var(--em-bg-f7fafc);
+  --marfil-osc:var(--em-bg-dce8f0);
+  --gris:var(--em-fg-6e7880);
+  --texto:var(--em-fg-10151a);
+  --esmeralda:var(--em-accent-8b2e3c);
+  --alerta:var(--em-accent-c1443a);
+  --ambar:var(--em-accent-b07a2a);
+  --blanco:var(--em-bg-ffffff);
+
+  
+  --admin-navy:var(--em-accent-0b1120);
+  --admin-accent:var(--em-accent-9d2235);
+  --admin-accent-dark:var(--em-accent-701826);
+  --admin-accent-soft:var(--em-bg-f6e3e6);
+
+  --display:'Playfair Display', serif;
+  --sans:'Jost', sans-serif;
+  --mono:'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  font-family:var(--sans);
+  color:var(--texto);
+  background:var(--marfil);
+}
+
+h1, h2, h3 {
+  font-family:var(--display);
+  margin:0;
+}

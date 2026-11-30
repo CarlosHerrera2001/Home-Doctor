@@ -1,0 +1,3692 @@
+{
+  "actualizado": "2026-11-30",
+  "alcance": "Catálogo de sugerencias documentado en proveedores e instituciones de Bolivia. No es un inventario nacional exhaustivo ni indica disponibilidad en un laboratorio concreto. Cada laboratorio selecciona su oferta y define sus precios.",
+  "fuentes": {
+    "inlasa": {
+      "nombre": "INLASA — Pruebas y aranceles",
+      "url": "https://inlasa.gob.bo/pruebas-aranceles/"
+    },
+    "cenetrop": {
+      "nombre": "CENETROP — Análisis clínico",
+      "url": "https://www.cenetrop.org.bo/5Analisis.php"
+    },
+    "cenetrop-especialidades": {
+      "nombre": "CENETROP — Servicios de laboratorios",
+      "url": "https://www.cenetrop.org.bo/5LABORATORIOS.php"
+    },
+    "analizate": {
+      "nombre": "Analízate — Servicios",
+      "url": "https://analizate.com.bo/servicios"
+    },
+    "tyndall": {
+      "nombre": "Tyndall — Análisis",
+      "url": "https://www.laboratoriotyndall.com.bo/analisis/"
+    },
+    "gastrolab": {
+      "nombre": "GastroLab — Exámenes",
+      "url": "https://gastrolab.com.bo/servicios.php"
+    },
+    "biocenter": {
+      "nombre": "Biocenter — Catálogo",
+      "url": "https://biocenterbolivia.com/catalogo-de-pruebas/"
+    },
+    "palacios": {
+      "nombre": "Palacios — Análisis clínicos",
+      "url": "https://www.laboratoriopalaciossrl.com/analisis.html"
+    },
+    "labclinics": {
+      "nombre": "LabClinics — Estudios",
+      "url": "https://lab-clinics.com/calculadora"
+    },
+    "omega-inmunologia": {
+      "nombre": "Omega — Inmunología",
+      "url": "https://omega.com.bo/categoria/inmunologia/"
+    },
+    "omega-molecular": {
+      "nombre": "Omega — Biología molecular",
+      "url": "https://omega.com.bo/categoria/biologia-molecular/"
+    },
+    "omega-especiales": {
+      "nombre": "Omega — Pruebas especiales",
+      "url": "https://omega.com.bo/categoria/examenes-especiales/"
+    },
+    "omega-toxicologia": {
+      "nombre": "Omega — Toxicología",
+      "url": "https://omega.com.bo/categoria/toxicologia/"
+    },
+    "omega-drogas": {
+      "nombre": "Omega — Drogas de abuso",
+      "url": "https://omega.com.bo/categoria/drogas-de-abuso/"
+    },
+    "omega-parasito": {
+      "nombre": "Omega — Parasitología",
+      "url": "https://omega.com.bo/categoria/parasitologia/"
+    },
+    "omega-micro": {
+      "nombre": "Omega — Microbiología",
+      "url": "https://omega.com.bo/categoria/microbiologia/"
+    },
+    "omega-tumorales": {
+      "nombre": "Omega — Marcadores tumorales",
+      "url": "https://omega.com.bo/categoria/marcadores-tumorales/"
+    }
+  },
+  "analisis": [
+    {
+      "id": "17-hidroxiprogesterona",
+      "nombre": "17-hidroxiprogesterona",
+      "categoria": "Hormonas",
+      "alias": [
+        "17 OH progesterona"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "acido-5-hidroxiindolacetico",
+      "nombre": "Ácido 5-hidroxiindolacético",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "5 HIAA"
+      ],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-folico-intraeritrocitario",
+      "nombre": "Ácido fólico intraeritrocitario",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-hipurico",
+      "nombre": "Ácido hipúrico",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-metilhipurico",
+      "nombre": "Ácido metilhipúrico",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-metilmalonico-serico",
+      "nombre": "Ácido metilmalónico sérico",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-metilmalonico-urinario",
+      "nombre": "Ácido metilmalónico urinario",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-trans-trans-muconico",
+      "nombre": "Ácido trans,trans-mucónico",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-urico-en-orina",
+      "nombre": "Ácido úrico en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Uricosuria"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "acido-urico-en-sangre",
+      "nombre": "Ácido úrico en sangre",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Uricemia"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "acido-valproico",
+      "nombre": "Ácido valproico",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "Valproatemia"
+      ],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acido-vanilmandelico-en-orina",
+      "nombre": "Ácido vanilmandélico en orina",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "VMA"
+      ],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acidos-biliares",
+      "nombre": "Ácidos biliares",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "acilcarnitinas",
+      "nombre": "Acilcarnitinas",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "adenovirus-en-heces",
+      "nombre": "Adenovirus en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "alanina-aminotransferasa-alt",
+      "nombre": "Alanina aminotransferasa (ALT)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "GPT",
+        "TGP",
+        "SGPT",
+        "Transaminasa pirúvica"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "albumina-serica",
+      "nombre": "Albúmina sérica",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Albumina en sangre"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "alfafetoproteina-afp",
+      "nombre": "Alfafetoproteína (AFP)",
+      "categoria": "Marcadores tumorales",
+      "alias": [
+        "AFP"
+      ],
+      "fuentes": [
+        "omega-tumorales"
+      ]
+    },
+    {
+      "id": "aluminio",
+      "nombre": "Aluminio",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "amebas-en-fresco",
+      "nombre": "Amebas en fresco",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "amilasa-en-orina",
+      "nombre": "Amilasa en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Amilasuria"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "amilasa-en-sangre",
+      "nombre": "Amilasa en sangre",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Amilasa sérica"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "androstenediona",
+      "nombre": "Androstenediona",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anfetaminas",
+      "nombre": "Anfetaminas",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "anti-core-de-hepatitis-b-igm",
+      "nombre": "Anti-core de hepatitis B IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Anti HBc IgM"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anti-helicobacter-pylori-iga",
+      "nombre": "Anti-Helicobacter pylori IgA",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anti-helicobacter-pylori-igg",
+      "nombre": "Anti-Helicobacter pylori IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anti-helicobacter-pylori-igm",
+      "nombre": "Anti-Helicobacter pylori IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticardiolipinas-igg",
+      "nombre": "Anticardiolipinas IgG",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticardiolipinas-igm",
+      "nombre": "Anticardiolipinas IgM",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticoagulante-lupico",
+      "nombre": "Anticoagulante lúpico",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-adn-de-cadena-simple",
+      "nombre": "Anticuerpos anti-ADN de cadena simple",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "Anti ssDNA"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-adn-de-doble-cadena",
+      "nombre": "Anticuerpos anti-ADN de doble cadena",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "Anti dsDNA"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-ccp",
+      "nombre": "Anticuerpos anti-CCP",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "Péptido citrulinado"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-core-de-hepatitis-b",
+      "nombre": "Anticuerpos anti-core de hepatitis B",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Anti HBc"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-factor-intrinseco",
+      "nombre": "Anticuerpos anti-factor intrínseco",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-jo-1",
+      "nombre": "Anticuerpos anti-Jo-1",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-rnp",
+      "nombre": "Anticuerpos anti-RNP",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-scl-70",
+      "nombre": "Anticuerpos anti-Scl-70",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-sm",
+      "nombre": "Anticuerpos anti-Sm",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-ssa-ro",
+      "nombre": "Anticuerpos anti-SSA (Ro)",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-ssb-la",
+      "nombre": "Anticuerpos anti-SSB (La)",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anti-tpo",
+      "nombre": "Anticuerpos anti-TPO",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "Antiperoxidasa tiroidea"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-anticelulas-parietales",
+      "nombre": "Anticuerpos anticélulas parietales",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antiendomisio-iga",
+      "nombre": "Anticuerpos antiendomisio IgA",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "anticuerpos-antifosfolipidos",
+      "nombre": "Anticuerpos antifosfolípidos",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antifosfolipidos-igg",
+      "nombre": "Anticuerpos antifosfolípidos IgG",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "anticuerpos-antifosfolipidos-igm",
+      "nombre": "Anticuerpos antifosfolípidos IgM",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "anticuerpos-antifraccion-microsomal",
+      "nombre": "Anticuerpos antifracción microsomal",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "AFM"
+      ],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "anticuerpos-antigliadina-deamidada-iga",
+      "nombre": "Anticuerpos antigliadina deamidada IgA",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "anticuerpos-antiinsulina",
+      "nombre": "Anticuerpos antiinsulina",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antimitocondriales-ama",
+      "nombre": "Anticuerpos antimitocondriales (AMA)",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "AMA"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antimusculo-liso-asma",
+      "nombre": "Anticuerpos antimúsculo liso (ASMA)",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "ASMA"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antinucleares-ana",
+      "nombre": "Anticuerpos antinucleares (ANA)",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "ANA",
+        "Anti núcleo"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antinucleares-por-ifi-hep-2",
+      "nombre": "Anticuerpos antinucleares por IFI HEp-2",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "FAN",
+        "ANA IFI"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "anticuerpos-antirreceptor-de-tsh",
+      "nombre": "Anticuerpos antirreceptor de TSH",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "TRAb"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "anticuerpos-antitiroglobulina",
+      "nombre": "Anticuerpos antitiroglobulina",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "Anti TG"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "anticuerpos-antitransglutaminasa-tisular-iga",
+      "nombre": "Anticuerpos antitransglutaminasa tisular IgA",
+      "categoria": "Autoinmunidad",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "antiestreptolisina-o-asto",
+      "nombre": "Antiestreptolisina O (ASTO)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "ASO"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "antigeno-carcinoembrionario-cea",
+      "nombre": "Antígeno carcinoembrionario (CEA)",
+      "categoria": "Marcadores tumorales",
+      "alias": [
+        "CEA"
+      ],
+      "fuentes": [
+        "omega-tumorales"
+      ]
+    },
+    {
+      "id": "antigeno-de-entamoeba-en-heces",
+      "nombre": "Antígeno de Entamoeba en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Antígeno de amebas"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "antigeno-de-giardia-en-heces",
+      "nombre": "Antígeno de Giardia en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "antigeno-de-helicobacter-pylori-en-heces",
+      "nombre": "Antígeno de Helicobacter pylori en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "H pylori fecal"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "antigeno-de-superficie-de-hepatitis-b-hbsag",
+      "nombre": "Antígeno de superficie de hepatitis B (HBsAg)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "HBsAg"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "antigeno-prostatico-especifico-libre",
+      "nombre": "Antígeno prostático específico libre",
+      "categoria": "Marcadores tumorales",
+      "alias": [
+        "PSA libre"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "antigeno-prostatico-especifico-total-psa",
+      "nombre": "Antígeno prostático específico total (PSA)",
+      "categoria": "Marcadores tumorales",
+      "alias": [
+        "PSA total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "aspartato-aminotransferasa-ast",
+      "nombre": "Aspartato aminotransferasa (AST)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "GOT",
+        "TGO",
+        "SGOT",
+        "Transaminasa oxalacética"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "aspergillus-por-pcr",
+      "nombre": "Aspergillus por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "azucares-reductores-en-heces",
+      "nombre": "Azúcares reductores en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Fehling",
+        "Benedict"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "baciloscopia-en-orina-de-24-horas",
+      "nombre": "Baciloscopía en orina de 24 horas",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "BK en orina"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "baciloscopia-seriada",
+      "nombre": "Baciloscopía seriada",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "BK seriado"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "baciloscopia-simple",
+      "nombre": "Baciloscopía simple",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "BK simple"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "barbituricos",
+      "nombre": "Barbitúricos",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "benzodiacepinas",
+      "nombre": "Benzodiacepinas",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "Oxazepam"
+      ],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "beta-2-microglobulina",
+      "nombre": "Beta-2 microglobulina",
+      "categoria": "Marcadores tumorales",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "beta-hcg-cualitativa-en-sangre",
+      "nombre": "Beta-hCG cualitativa en sangre",
+      "categoria": "Hormonas",
+      "alias": [
+        "Prueba de embarazo en sangre",
+        "HCG cualitativa"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "beta-hcg-cuantitativa",
+      "nombre": "Beta-hCG cuantitativa",
+      "categoria": "Hormonas",
+      "alias": [
+        "Beta HCG",
+        "hCG beta",
+        "Gonadotropina coriónica cuantitativa"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "bilirrubinas-totales-y-fraccionadas",
+      "nombre": "Bilirrubinas totales y fraccionadas",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Bilirrubina total directa indirecta"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "biopsia",
+      "nombre": "Biopsia",
+      "categoria": "Anatomía patológica y citología",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "bordetella-pertussis-por-pcr",
+      "nombre": "Bordetella pertussis por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "borrelia-burgdorferi-igg",
+      "nombre": "Borrelia burgdorferi IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Lyme IgG"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "borrelia-burgdorferi-igm",
+      "nombre": "Borrelia burgdorferi IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Lyme IgM"
+      ],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "brucella-igg",
+      "nombre": "Brucella IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "brucella-igm",
+      "nombre": "Brucella IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "omega-inmunologia"
+      ]
+    },
+    {
+      "id": "c-anca",
+      "nombre": "c-ANCA",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "ANCA citoplasmático"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "ca-125",
+      "nombre": "CA 125",
+      "categoria": "Marcadores tumorales",
+      "alias": [],
+      "fuentes": [
+        "omega-tumorales"
+      ]
+    },
+    {
+      "id": "ca-15-3",
+      "nombre": "CA 15-3",
+      "categoria": "Marcadores tumorales",
+      "alias": [],
+      "fuentes": [
+        "omega-tumorales"
+      ]
+    },
+    {
+      "id": "ca-19-9",
+      "nombre": "CA 19-9",
+      "categoria": "Marcadores tumorales",
+      "alias": [],
+      "fuentes": [
+        "omega-tumorales"
+      ]
+    },
+    {
+      "id": "ca-72-4",
+      "nombre": "CA 72-4",
+      "categoria": "Marcadores tumorales",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "calcio-en-orina-de-24-horas",
+      "nombre": "Calcio en orina de 24 horas",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Calciuria"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "calcio-ionizado",
+      "nombre": "Calcio ionizado",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Calcio iónico"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "calcio-serico-total",
+      "nombre": "Calcio sérico total",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Calcemia"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "calprotectina-fecal",
+      "nombre": "Calprotectina fecal",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "candida-albicans-por-pcr",
+      "nombre": "Candida albicans por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "cannabis",
+      "nombre": "Cannabis",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "THC",
+        "Marihuana",
+        "Tetrahidrocannabinol"
+      ],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "chagas-por-hemaglutinacion-indirecta",
+      "nombre": "Chagas por hemaglutinación indirecta",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "HAI Chagas"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "chlamydia-iga-en-secrecion",
+      "nombre": "Chlamydia IgA en secreción",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "chlamydia-igg",
+      "nombre": "Chlamydia IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "chlamydia-igm",
+      "nombre": "Chlamydia IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "chlamydia-trachomatis-por-pcr",
+      "nombre": "Chlamydia trachomatis por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "cisticercosis-por-pcr",
+      "nombre": "Cisticercosis por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "citograma-nasal",
+      "nombre": "Citograma nasal",
+      "categoria": "Hematología",
+      "alias": [
+        "Citología nasal"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "citologia-cervicovaginal",
+      "nombre": "Citología cervicovaginal",
+      "categoria": "Anatomía patológica y citología",
+      "alias": [
+        "Papanicolaou",
+        "PAP"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "citologia-de-liquidos",
+      "nombre": "Citología de líquidos",
+      "categoria": "Anatomía patológica y citología",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "citomegalovirus-igg",
+      "nombre": "Citomegalovirus IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "CMV IgG"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "citomegalovirus-igm",
+      "nombre": "Citomegalovirus IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "CMV IgM"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "citomegalovirus-por-pcr",
+      "nombre": "Citomegalovirus por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "CMV PCR"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "citoquimico-de-liquido-ascitico",
+      "nombre": "Citoquímico de líquido ascítico",
+      "categoria": "Líquidos biológicos y fertilidad",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "citoquimico-de-liquido-cefalorraquideo",
+      "nombre": "Citoquímico de líquido cefalorraquídeo",
+      "categoria": "Líquidos biológicos y fertilidad",
+      "alias": [
+        "LCR citoquímico"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "citoquimico-de-liquido-pleural",
+      "nombre": "Citoquímico de líquido pleural",
+      "categoria": "Líquidos biológicos y fertilidad",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "citoquimico-de-liquido-sinovial",
+      "nombre": "Citoquímico de líquido sinovial",
+      "categoria": "Líquidos biológicos y fertilidad",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "cloro-en-orina",
+      "nombre": "Cloro en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Cloruria"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cloro-serico",
+      "nombre": "Cloro sérico",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Cloro",
+        "Cl"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "clostridioides-difficile-por-pcr",
+      "nombre": "Clostridioides difficile por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "Clostridium difficile PCR"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "coagulograma",
+      "nombre": "Coagulograma",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [
+        "Perfil de coagulación"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "cocaina",
+      "nombre": "Cocaína",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "Benzoilecgonina"
+      ],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "colesterol-hdl",
+      "nombre": "Colesterol HDL",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "HDL"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "colesterol-ldl",
+      "nombre": "Colesterol LDL",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "LDL"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "colesterol-total",
+      "nombre": "Colesterol total",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Colesterol"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "colesterol-vldl",
+      "nombre": "Colesterol VLDL",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "VLDL"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "complemento-c3",
+      "nombre": "Complemento C3",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "complemento-c4",
+      "nombre": "Complemento C4",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "coombs-directo",
+      "nombre": "Coombs directo",
+      "categoria": "Hematología",
+      "alias": [
+        "Prueba de antiglobulina directa"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "coombs-indirecto",
+      "nombre": "Coombs indirecto",
+      "categoria": "Hematología",
+      "alias": [
+        "Prueba de antiglobulina indirecta"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "coprocultivo-con-antibiograma",
+      "nombre": "Coprocultivo con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Cultivo de heces"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "coproparasitologico-seriado",
+      "nombre": "Coproparasitológico seriado",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Parasitológico seriado"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "coproparasitologico-simple",
+      "nombre": "Coproparasitológico simple",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Parasitológico simple",
+        "Examen de heces"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "cortisol",
+      "nombre": "Cortisol",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cortisol-de-la-manana",
+      "nombre": "Cortisol de la mañana",
+      "categoria": "Hormonas",
+      "alias": [
+        "Cortisol AM"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "cortisol-de-la-tarde",
+      "nombre": "Cortisol de la tarde",
+      "categoria": "Hormonas",
+      "alias": [
+        "Cortisol PM"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "cortisol-libre-en-orina",
+      "nombre": "Cortisol libre en orina",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "coxsackievirus-por-pcr",
+      "nombre": "Coxsackievirus por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "creatina-quinasa-mb-ck-mb",
+      "nombre": "Creatina quinasa MB (CK-MB)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "CPK MB"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "creatina-quinasa-total-ck",
+      "nombre": "Creatina quinasa total (CK)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "CPK",
+        "CK total"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "creatinina-en-orina",
+      "nombre": "Creatinina en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Creatinuria"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "creatinina-serica",
+      "nombre": "Creatinina sérica",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Creatinina en sangre"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "cristalizacion-de-liquido-amniotico",
+      "nombre": "Cristalización de líquido amniótico",
+      "categoria": "Anatomía patológica y citología",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "cultivo-bronquial-con-antibiograma",
+      "nombre": "Cultivo bronquial con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-de-absceso",
+      "nombre": "Cultivo de absceso",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "cultivo-de-herida",
+      "nombre": "Cultivo de herida",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-de-liquido-de-lentes-de-contacto",
+      "nombre": "Cultivo de líquido de lentes de contacto",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cultivo-de-liquido-pleural",
+      "nombre": "Cultivo de líquido pleural",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-de-liquido-sinovial",
+      "nombre": "Cultivo de líquido sinovial",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-de-liquidos-biologicos",
+      "nombre": "Cultivo de líquidos biológicos",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "cultivo-de-secrecion-mamaria",
+      "nombre": "Cultivo de secreción mamaria",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-de-secrecion-ocular",
+      "nombre": "Cultivo de secreción ocular",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-de-sondas",
+      "nombre": "Cultivo de sondas",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "cultivo-faringeo-con-antibiograma",
+      "nombre": "Cultivo faríngeo con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Hisopado faríngeo"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-micologico",
+      "nombre": "Cultivo micológico",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Cultivo de hongos"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-microbiologico-con-antibiograma",
+      "nombre": "Cultivo microbiológico con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-nasal",
+      "nombre": "Cultivo nasal",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-para-brucella",
+      "nombre": "Cultivo para Brucella",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cultivo-para-campylobacter",
+      "nombre": "Cultivo para Campylobacter",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cultivo-para-listeria",
+      "nombre": "Cultivo para Listeria",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cultivo-para-micobacterias",
+      "nombre": "Cultivo para micobacterias",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Cultivo para tuberculosis"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-para-vibrio-cholerae",
+      "nombre": "Cultivo para Vibrio cholerae",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "cultivo-uretral-con-antibiograma",
+      "nombre": "Cultivo uretral con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cultivo-vaginal-con-antibiograma",
+      "nombre": "Cultivo vaginal con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "cyfra-21-1",
+      "nombre": "CYFRA 21-1",
+      "categoria": "Marcadores tumorales",
+      "alias": [],
+      "fuentes": [
+        "omega-tumorales"
+      ]
+    },
+    {
+      "id": "dehidroepiandrosterona-sulfato-dhea-s",
+      "nombre": "Dehidroepiandrosterona sulfato (DHEA-S)",
+      "categoria": "Hormonas",
+      "alias": [
+        "DHEA sulfato"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "dengue-por-pcr",
+      "nombre": "Dengue por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "dengue-prueba-rapida",
+      "nombre": "Dengue, prueba rápida",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "depuracion-de-creatinina",
+      "nombre": "Depuración de creatinina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Clearance de creatinina"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "diagnostico-de-dengue",
+      "nombre": "Diagnóstico de dengue",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "diagnostico-de-fiebre-amarilla",
+      "nombre": "Diagnóstico de fiebre amarilla",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "diagnostico-de-hantavirus",
+      "nombre": "Diagnóstico de hantavirus",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "diagnostico-de-influenza",
+      "nombre": "Diagnóstico de influenza",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "dimero-d",
+      "nombre": "Dímero D",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [
+        "Dimero-D"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "echovirus-por-pcr",
+      "nombre": "Echovirus por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "electrolitos-en-sangre-sodio-potasio-y-cloro",
+      "nombre": "Electrolitos en sangre (sodio, potasio y cloro)",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Ionograma",
+        "Na K Cl"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "enterobacterias-por-pcr",
+      "nombre": "Enterobacterias por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "enterovirus-por-pcr",
+      "nombre": "Enterovirus por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "eritrograma-en-sangre-de-cordon",
+      "nombre": "Eritrograma en sangre de cordón",
+      "categoria": "Hematología",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "eritropoyetina",
+      "nombre": "Eritropoyetina",
+      "categoria": "Hematología",
+      "alias": [
+        "EPO"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "espermatograma",
+      "nombre": "Espermatograma",
+      "categoria": "Líquidos biológicos y fertilidad",
+      "alias": [
+        "Espermograma"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "espermocultivo",
+      "nombre": "Espermocultivo",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "estradiol",
+      "nombre": "Estradiol",
+      "categoria": "Hormonas",
+      "alias": [
+        "E2"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "estriol",
+      "nombre": "Estriol",
+      "categoria": "Hormonas",
+      "alias": [
+        "E3"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "estrona",
+      "nombre": "Estrona",
+      "categoria": "Hormonas",
+      "alias": [
+        "E1"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "estudio-histopatologico",
+      "nombre": "Estudio histopatológico",
+      "categoria": "Anatomía patológica y citología",
+      "alias": [
+        "Histopatología"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "examen-directo-de-muestras-biologicas",
+      "nombre": "Examen directo de muestras biológicas",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "examen-directo-para-hongos",
+      "nombre": "Examen directo para hongos",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "KOH"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "examen-en-fresco-de-flujo-vaginal",
+      "nombre": "Examen en fresco de flujo vaginal",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "examen-general-de-orina",
+      "nombre": "Examen general de orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "EGO",
+        "Orina completa",
+        "Uroanálisis"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "factor-de-crecimiento-insulinico-tipo-1-igf-1",
+      "nombre": "Factor de crecimiento insulínico tipo 1 (IGF-1)",
+      "categoria": "Hormonas",
+      "alias": [
+        "IGF1",
+        "Somatomedina C"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "factor-reumatoide",
+      "nombre": "Factor reumatoide",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "FR",
+        "Látex RA"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "fenciclidina",
+      "nombre": "Fenciclidina",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "PCP"
+      ],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "fenilcetonuria",
+      "nombre": "Fenilcetonuria",
+      "categoria": "Orina y función renal",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "ferritina",
+      "nombre": "Ferritina",
+      "categoria": "Electrolitos y minerales",
+      "alias": [],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "fibrinogeno",
+      "nombre": "Fibrinógeno",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "fosfatasa-acida-no-prostatica",
+      "nombre": "Fosfatasa ácida no prostática",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "fosfatasa-acida-prostatica",
+      "nombre": "Fosfatasa ácida prostática",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "fosfatasa-acida-total",
+      "nombre": "Fosfatasa ácida total",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "fosfatasa-alcalina",
+      "nombre": "Fosfatasa alcalina",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "FA",
+        "ALP"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "fosfolipidos",
+      "nombre": "Fosfolípidos",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "fosforo-en-orina",
+      "nombre": "Fósforo en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Fosfaturia"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "fosforo-en-sangre",
+      "nombre": "Fósforo en sangre",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Fosfatemia"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "fructosamina",
+      "nombre": "Fructosamina",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "gamma-glutamil-transferasa-ggt",
+      "nombre": "Gamma glutamil transferasa (GGT)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "GGT",
+        "Gamma GT"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "globulinas",
+      "nombre": "Globulinas",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "glucosa-en-orina-de-24-horas",
+      "nombre": "Glucosa en orina de 24 horas",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Glucosuria"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "glucosa-en-sangre",
+      "nombre": "Glucosa en sangre",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Glucemia",
+        "Glicemia",
+        "Glucosa basal",
+        "Glucosa en ayunas"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "glucosa-postprandial",
+      "nombre": "Glucosa postprandial",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Glicemia postprandial"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "glucosa-6-fosfato-deshidrogenasa",
+      "nombre": "Glucosa-6-fosfato deshidrogenasa",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "G6PD"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "grasas-en-heces",
+      "nombre": "Grasas en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Esteatorrea"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "grupo-sanguineo-y-factor-rh",
+      "nombre": "Grupo sanguíneo y factor Rh",
+      "categoria": "Hematología",
+      "alias": [
+        "Grupo y Rh",
+        "ABO Rh"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "haptoglobina",
+      "nombre": "Haptoglobina",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hematocrito",
+      "nombre": "Hematocrito",
+      "categoria": "Hematología",
+      "alias": [
+        "Hto"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "hemocultivo-con-antibiograma",
+      "nombre": "Hemocultivo con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Cultivo de sangre"
+      ],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "hemoglobina",
+      "nombre": "Hemoglobina",
+      "categoria": "Hematología",
+      "alias": [
+        "Hb"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "hemoglobina-fetal",
+      "nombre": "Hemoglobina fetal",
+      "categoria": "Hematología",
+      "alias": [
+        "Hb fetal"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hemoglobina-glicosilada-hba1c",
+      "nombre": "Hemoglobina glicosilada (HbA1c)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "HbA1c",
+        "Hemoglobina glicada"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "hemoglobinuria-paroxistica",
+      "nombre": "Hemoglobinuria paroxística",
+      "categoria": "Hematología",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hemograma-completo",
+      "nombre": "Hemograma completo",
+      "categoria": "Hematología",
+      "alias": [
+        "Hemograma",
+        "Biometría hemática"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "hepatitis-a-igg",
+      "nombre": "Hepatitis A IgG",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "hepatitis-a-igm",
+      "nombre": "Hepatitis A IgM",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "hepatitis-b-por-pcr",
+      "nombre": "Hepatitis B por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "VHB PCR"
+      ],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "hepatitis-c-anticuerpos",
+      "nombre": "Hepatitis C, anticuerpos",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Anti HCV"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "herpes-igm",
+      "nombre": "Herpes IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "herpesvirus-por-pcr",
+      "nombre": "Herpesvirus por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "hierro-serico",
+      "nombre": "Hierro sérico",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Sideremia"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "hierro-serico-y-tibc",
+      "nombre": "Hierro sérico y TIBC",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Capacidad de fijación de hierro"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "hormona-adrenocorticotropa-acth",
+      "nombre": "Hormona adrenocorticotropa (ACTH)",
+      "categoria": "Hormonas",
+      "alias": [
+        "ACTH"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hormona-de-crecimiento-gh",
+      "nombre": "Hormona de crecimiento (GH)",
+      "categoria": "Hormonas",
+      "alias": [
+        "Somatotropina",
+        "GH"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hormona-de-crecimiento-postejercicio",
+      "nombre": "Hormona de crecimiento postejercicio",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "hormona-estimulante-de-tiroides-tsh",
+      "nombre": "Hormona estimulante de tiroides (TSH)",
+      "categoria": "Hormonas",
+      "alias": [
+        "TSH",
+        "Tirotrofina"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hormona-foliculoestimulante-fsh",
+      "nombre": "Hormona foliculoestimulante (FSH)",
+      "categoria": "Hormonas",
+      "alias": [
+        "FSH"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "hormona-luteinizante-lh",
+      "nombre": "Hormona luteinizante (LH)",
+      "categoria": "Hormonas",
+      "alias": [
+        "LH"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "identificacion-y-sensibilidad-antifungica",
+      "nombre": "Identificación y sensibilidad antifúngica",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Antifungigrama"
+      ],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "indice-homa",
+      "nombre": "Índice HOMA",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Resistencia a la insulina",
+        "HOMA IR"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "influenza-a-y-b-por-rt-pcr",
+      "nombre": "Influenza A y B por RT-PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "influenza-a-b-y-sars-cov-2-por-pcr-triplex",
+      "nombre": "Influenza A/B y SARS-CoV-2 por PCR triplex",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "inmunoglobulina-a-iga",
+      "nombre": "Inmunoglobulina A (IgA)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "IgA total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "inmunoglobulina-e-ige",
+      "nombre": "Inmunoglobulina E (IgE)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "IgE total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "inmunoglobulina-g-igg",
+      "nombre": "Inmunoglobulina G (IgG)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "IgG total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "inmunoglobulina-m-igm",
+      "nombre": "Inmunoglobulina M (IgM)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "IgM total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "insulina",
+      "nombre": "Insulina",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "investigacion-de-celulas-le",
+      "nombre": "Investigación de células LE",
+      "categoria": "Hematología",
+      "alias": [
+        "Células L.E."
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "investigacion-de-plasmodium-por-gota-gruesa",
+      "nombre": "Investigación de Plasmodium por gota gruesa",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Malaria gota gruesa"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "investigacion-de-trypanosoma-cruzi-por-strout",
+      "nombre": "Investigación de Trypanosoma cruzi por Strout",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Strout"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "lactato-deshidrogenasa-ldh",
+      "nombre": "Lactato deshidrogenasa (LDH)",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "DHL"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "leishmania-por-pcr",
+      "nombre": "Leishmania por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "leucograma",
+      "nombre": "Leucograma",
+      "categoria": "Hematología",
+      "alias": [
+        "Recuento leucocitario"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "leucograma-en-sangre-de-cordon",
+      "nombre": "Leucograma en sangre de cordón",
+      "categoria": "Hematología",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "lipasa",
+      "nombre": "Lipasa",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "lipidos-totales",
+      "nombre": "Lípidos totales",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "litio",
+      "nombre": "Litio",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Litemia"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "magnesio",
+      "nombre": "Magnesio",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Magnesemia"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "metanfetaminas",
+      "nombre": "Metanfetaminas",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "metilendioximetanfetamina",
+      "nombre": "Metilendioximetanfetamina",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [
+        "MDMA",
+        "Éxtasis"
+      ],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "microalbuminuria",
+      "nombre": "Microalbuminuria",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Albúmina en orina"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "mioglobina",
+      "nombre": "Mioglobina",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "moco-fecal",
+      "nombre": "Moco fecal",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Moco y citodiagnóstico fecal"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "morfina",
+      "nombre": "Morfina",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-drogas"
+      ]
+    },
+    {
+      "id": "morfologia-de-globulos-rojos-en-orina",
+      "nombre": "Morfología de glóbulos rojos en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Eritrocitos dismórficos"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "mycobacterium-tuberculosis-por-pcr",
+      "nombre": "Mycobacterium tuberculosis por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "BK PCR",
+        "Tuberculosis PCR"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "p-anca",
+      "nombre": "p-ANCA",
+      "categoria": "Autoinmunidad",
+      "alias": [
+        "ANCA perinuclear"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "panel-de-infecciones-de-transmision-sexual-por-pcr",
+      "nombre": "Panel de infecciones de transmisión sexual por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "Panel sexual PCR"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "panel-gastrointestinal-bacteriano-por-pcr",
+      "nombre": "Panel gastrointestinal bacteriano por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "panel-gastrointestinal-de-13-patogenos-por-pcr",
+      "nombre": "Panel gastrointestinal de 13 patógenos por PCR",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "panel-respiratorio-de-30-patogenos-por-pcr",
+      "nombre": "Panel respiratorio de 30 patógenos por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "panel-respiratorio-de-32-patogenos-por-pcr",
+      "nombre": "Panel respiratorio de 32 patógenos por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "panel-respiratorio-de-5-virus-por-rt-pcr",
+      "nombre": "Panel respiratorio de 5 virus por RT-PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "panel-viral-dengue-zika-y-chikunguna",
+      "nombre": "Panel viral dengue, Zika y chikunguña",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "parathormona-pth",
+      "nombre": "Parathormona (PTH)",
+      "categoria": "Hormonas",
+      "alias": [
+        "PTH",
+        "Hormona paratiroidea"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "perfil-cardiaco",
+      "nombre": "Perfil cardíaco",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "perfil-celiaco",
+      "nombre": "Perfil celíaco",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-hepatico",
+      "nombre": "Perfil hepático",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-hormonal-femenino",
+      "nombre": "Perfil hormonal femenino",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-lipidico",
+      "nombre": "Perfil lipídico",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [
+        "Lipidograma"
+      ],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-prenatal",
+      "nombre": "Perfil prenatal",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-preoperatorio",
+      "nombre": "Perfil preoperatorio",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [
+        "Perfil prequirúrgico"
+      ],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-renal",
+      "nombre": "Perfil renal",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "biocenter"
+      ]
+    },
+    {
+      "id": "perfil-reumatico",
+      "nombre": "Perfil reumático",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "palacios"
+      ]
+    },
+    {
+      "id": "perfil-tiroideo-completo",
+      "nombre": "Perfil tiroideo completo",
+      "categoria": "Perfiles de laboratorio",
+      "alias": [],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "ph-vaginal",
+      "nombre": "pH vaginal",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "omega-micro"
+      ]
+    },
+    {
+      "id": "phadiatop",
+      "nombre": "Phadiatop",
+      "categoria": "Alergología",
+      "alias": [
+        "Phadiatop pediátrico"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "plomo",
+      "nombre": "Plomo",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-toxicologia"
+      ]
+    },
+    {
+      "id": "potasio-en-orina",
+      "nombre": "Potasio en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Kaliuria"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "potasio-serico",
+      "nombre": "Potasio sérico",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Potasio",
+        "K"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "progesterona",
+      "nombre": "Progesterona",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "prolactina",
+      "nombre": "Prolactina",
+      "categoria": "Hormonas",
+      "alias": [
+        "PRL"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "proteina-c-reactiva-pcr",
+      "nombre": "Proteína C reactiva (PCR)",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "PCR látex"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "proteinas-totales",
+      "nombre": "Proteínas totales",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "proteinuria-de-24-horas",
+      "nombre": "Proteinuria de 24 horas",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Proteínas en orina de 24 horas"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "proteinuria-en-muestra-simple",
+      "nombre": "Proteinuria en muestra simple",
+      "categoria": "Orina y función renal",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "prueba-de-embarazo-en-orina",
+      "nombre": "Prueba de embarazo en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Test de embarazo en orina"
+      ],
+      "fuentes": [
+        "palacios"
+      ]
+    },
+    {
+      "id": "prueba-de-paternidad-por-adn",
+      "nombre": "Prueba de paternidad por ADN",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "prueba-de-tolerancia-a-la-glucosa",
+      "nombre": "Prueba de tolerancia a la glucosa",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Curva de glucosa",
+        "PTGO",
+        "PTOG"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "rast-inmunologico",
+      "nombre": "RAST inmunológico",
+      "categoria": "Alergología",
+      "alias": [],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "razon-internacional-normalizada-inr",
+      "nombre": "Razón internacional normalizada (INR)",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [
+        "INR"
+      ],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "reaccion-de-huddleson",
+      "nombre": "Reacción de Huddleson",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Hudelson"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "reaccion-de-paul-bunnell",
+      "nombre": "Reacción de Paul-Bunnell",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Mononucleosis"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "reaccion-de-weil-felix",
+      "nombre": "Reacción de Weil-Felix",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "reaccion-de-widal",
+      "nombre": "Reacción de Widal",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Antígenos febriles"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "recuento-de-plaquetas",
+      "nombre": "Recuento de plaquetas",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [
+        "Plaquetas"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "recuento-de-reticulocitos",
+      "nombre": "Recuento de reticulocitos",
+      "categoria": "Hematología",
+      "alias": [
+        "Reticulocitos"
+      ],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "relacion-albumina-globulina",
+      "nombre": "Relación albúmina/globulina",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Relación A/G"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "retraccion-del-coagulo",
+      "nombre": "Retracción del coágulo",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "rotavirus-en-heces",
+      "nombre": "Rotavirus en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "rpr",
+      "nombre": "RPR",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Sífilis RPR"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "rubeola-igg",
+      "nombre": "Rubéola IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "rubeola-igm",
+      "nombre": "Rubéola IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "sangre-oculta-en-heces",
+      "nombre": "Sangre oculta en heces",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "sangre-oculta-en-heces-seriada",
+      "nombre": "Sangre oculta en heces seriada",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "sars-cov-2-por-rt-pcr",
+      "nombre": "SARS-CoV-2 por RT-PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "COVID 19 PCR"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "saturacion-de-transferrina",
+      "nombre": "Saturación de transferrina",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "serologia-de-chagas",
+      "nombre": "Serología de Chagas",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "serologia-de-cisticercosis",
+      "nombre": "Serología de cisticercosis",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "serologia-de-hepatitis-a",
+      "nombre": "Serología de hepatitis A",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "serologia-de-leishmaniasis",
+      "nombre": "Serología de leishmaniasis",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "serologia-de-rubeola",
+      "nombre": "Serología de rubéola",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "serologia-de-sarampion",
+      "nombre": "Serología de sarampión",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "cenetrop-especialidades"
+      ]
+    },
+    {
+      "id": "sodio-en-orina",
+      "nombre": "Sodio en orina",
+      "categoria": "Orina y función renal",
+      "alias": [
+        "Natriuria"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "sodio-serico",
+      "nombre": "Sodio sérico",
+      "categoria": "Electrolitos y minerales",
+      "alias": [
+        "Sodio",
+        "Na"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "t3-neonatal",
+      "nombre": "T3 neonatal",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "t4-neonatal",
+      "nombre": "T4 neonatal",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "test-de-graham",
+      "nombre": "Test de Graham",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Cinta adhesiva para oxiuros",
+        "Anal swab"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "testosterona-libre",
+      "nombre": "Testosterona libre",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "testosterona-total",
+      "nombre": "Testosterona total",
+      "categoria": "Hormonas",
+      "alias": [
+        "Testosterona"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "tiempo-de-coagulacion",
+      "nombre": "Tiempo de coagulación",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [],
+      "fuentes": [
+        "cenetrop"
+      ]
+    },
+    {
+      "id": "tiempo-de-protrombina-tp",
+      "nombre": "Tiempo de protrombina (TP)",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [
+        "TP"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "tiempo-de-recalcificacion",
+      "nombre": "Tiempo de recalcificación",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "tiempo-de-sangria",
+      "nombre": "Tiempo de sangría",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "tiempo-parcial-de-tromboplastina-activada-ttpa",
+      "nombre": "Tiempo parcial de tromboplastina activada (TTPA)",
+      "categoria": "Coagulación y hemostasia",
+      "alias": [
+        "TTPA",
+        "TPTA",
+        "APTT"
+      ],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "tincion-de-gram",
+      "nombre": "Tinción de Gram",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "tincion-de-gram-en-sedimento-urinario",
+      "nombre": "Tinción de Gram en sedimento urinario",
+      "categoria": "Orina y función renal",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "tincion-de-ziehl-neelsen",
+      "nombre": "Tinción de Ziehl-Neelsen",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "gastrolab"
+      ]
+    },
+    {
+      "id": "tincion-para-cryptosporidium",
+      "nombre": "Tinción para Cryptosporidium",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "tincion-para-cyclospora",
+      "nombre": "Tinción para Cyclospora",
+      "categoria": "Parasitología y heces",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "tincion-para-cystoisospora",
+      "nombre": "Tinción para Cystoisospora",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Isospora"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "tinta-china-para-cryptococcus",
+      "nombre": "Tinta china para Cryptococcus",
+      "categoria": "Microbiología y cultivos",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "tiroglobulina",
+      "nombre": "Tiroglobulina",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "tiroxina-libre-t4-libre",
+      "nombre": "Tiroxina libre (T4 libre)",
+      "categoria": "Hormonas",
+      "alias": [
+        "T4L",
+        "FT4"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "tiroxina-total-t4",
+      "nombre": "Tiroxina total (T4)",
+      "categoria": "Hormonas",
+      "alias": [
+        "T4 total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "toxinas-a-y-b-de-clostridioides-difficile",
+      "nombre": "Toxinas A y B de Clostridioides difficile",
+      "categoria": "Parasitología y heces",
+      "alias": [
+        "Clostridium difficile toxinas"
+      ],
+      "fuentes": [
+        "omega-parasito"
+      ]
+    },
+    {
+      "id": "toxoplasma-gondii-por-pcr",
+      "nombre": "Toxoplasma gondii por PCR",
+      "categoria": "Biología molecular",
+      "alias": [],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "toxoplasma-igg",
+      "nombre": "Toxoplasma IgG",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "toxoplasma-igm",
+      "nombre": "Toxoplasma IgM",
+      "categoria": "Serología e infecciones",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "toxoplasmosis-por-hemaglutinacion-indirecta",
+      "nombre": "Toxoplasmosis por hemaglutinación indirecta",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "HAI Toxo"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "transferrina",
+      "nombre": "Transferrina",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "trigliceridos",
+      "nombre": "Triglicéridos",
+      "categoria": "Química sanguínea",
+      "alias": [
+        "Trigliceridemia"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "triyodotironina-t3",
+      "nombre": "Triyodotironina (T3)",
+      "categoria": "Hormonas",
+      "alias": [
+        "T3 total"
+      ],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "troponina-i",
+      "nombre": "Troponina I",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "troponina-t",
+      "nombre": "Troponina T",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "trypanosoma-cruzi-por-pcr",
+      "nombre": "Trypanosoma cruzi por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "Chagas PCR"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "tsh-neonatal",
+      "nombre": "TSH neonatal",
+      "categoria": "Hormonas",
+      "alias": [],
+      "fuentes": [
+        "analizate"
+      ]
+    },
+    {
+      "id": "urea",
+      "nombre": "Urea",
+      "categoria": "Química sanguínea",
+      "alias": [],
+      "fuentes": [
+        "inlasa"
+      ]
+    },
+    {
+      "id": "urocultivo-con-antibiograma",
+      "nombre": "Urocultivo con antibiograma",
+      "categoria": "Microbiología y cultivos",
+      "alias": [
+        "Cultivo de orina"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "varicela-zoster-igg",
+      "nombre": "Varicela-zóster IgG",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "varicela-zoster-igm",
+      "nombre": "Varicela-zóster IgM",
+      "categoria": "Pruebas especiales y toxicología",
+      "alias": [],
+      "fuentes": [
+        "omega-especiales"
+      ]
+    },
+    {
+      "id": "vdrl",
+      "nombre": "VDRL",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "Sífilis VDRL"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "velocidad-de-eritrosedimentacion-vsg",
+      "nombre": "Velocidad de eritrosedimentación (VSG)",
+      "categoria": "Hematología",
+      "alias": [
+        "VES",
+        "Eritrosedimentación"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "vih-1-y-2-prueba-rapida",
+      "nombre": "VIH 1 y 2, prueba rápida",
+      "categoria": "Serología e infecciones",
+      "alias": [
+        "HIV 1 2"
+      ],
+      "fuentes": [
+        "tyndall"
+      ]
+    },
+    {
+      "id": "virus-del-papiloma-humano-por-pcr",
+      "nombre": "Virus del papiloma humano por PCR",
+      "categoria": "Biología molecular",
+      "alias": [
+        "VPH",
+        "HPV"
+      ],
+      "fuentes": [
+        "labclinics"
+      ]
+    },
+    {
+      "id": "vph-genotipificacion-de-23-tipos",
+      "nombre": "VPH, genotipificación de 23 tipos",
+      "categoria": "Biología molecular",
+      "alias": [
+        "HPV 23"
+      ],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    },
+    {
+      "id": "vph-genotipificacion-de-35-cepas",
+      "nombre": "VPH, genotipificación de 35 cepas",
+      "categoria": "Biología molecular",
+      "alias": [
+        "HPV 35"
+      ],
+      "fuentes": [
+        "omega-molecular"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.aviso-servicio.modal-tarjeta { text-align:center; border:2px solid #802536; border-radius:24px; padding:32px 28px; background:#fff; box-shadow:0 24px 80px #0004; }
+.aviso-servicio-icono { display:grid; place-items:center; width:68px; height:68px; margin:0 auto 16px; border-radius:20px; background:#fff3d8; color:#946314; }
+.aviso-servicio-titulo { color:#802536; font-size:26px; margin:0; font-weight:750; }
+.aviso-servicio-mensaje { color:#3d3436; font-size:18px; line-height:1.6; margin:18px 0 28px; }
+.aviso-servicio-boton { background:#802536; color:#fff; min-width:160px; border-radius:12px; }
+[data-tema="oscuro"] .aviso-servicio { background:#171717; border-color:#b65064; }
+[data-tema="oscuro"] .aviso-servicio-titulo { color:#e7b957; }
+[data-tema="oscuro"] .aviso-servicio-mensaje { color:#f5f1f2; }

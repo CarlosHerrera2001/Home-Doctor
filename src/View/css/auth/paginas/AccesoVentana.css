@@ -1,0 +1,49 @@
+/* La pantalla se ajusta a la ventana; la fotografía absorbe el espacio disponible. */
+.acceso-fondo { height: 100vh; height: 100dvh; min-height: 0; padding: clamp(12px, 2vh, 24px); }
+.acceso-tarjeta { height: 100%; min-height: 0; max-height: 960px; }
+.acceso-panel { min-width: 0; min-height: 0; padding: clamp(20px, 3vh, 32px); gap: clamp(8px, 1.5vh, 14px); }
+.acceso-panel-top, .acceso-panel-tag, .acceso-panel h1, .acceso-panel > p, .acceso-panel-badges { flex-shrink: 0; }
+.acceso-panel-tag { margin-top: 6px; }
+.acceso-panel h1 { font-size: clamp(26px, 3.8vh, 36px); }
+.acceso-panel > p { font-size: 13px; line-height: 1.5; }
+.acceso-foto { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+.acceso-foto .inicio-carrusel.solo-fotos { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.acceso-foto .solo-fotos .carrusel-escena { flex: 1 1 0; min-height: 0; height: auto; }
+.acceso-foto .solo-fotos .carrusel-controles { flex-shrink: 0; }
+.acceso-foto figcaption { flex-shrink: 0; margin-top: 5px; }
+.acceso-panel-badges { margin-top: 0; }
+.acceso-panel-badge { padding: 7px 0; font-size: 11px; }
+.acceso-formulario { min-width: 0; min-height: 0; padding: clamp(20px, 3vh, 40px) clamp(24px, 3vw, 44px); }
+.acceso-marca { margin-bottom: clamp(12px, 2vh, 20px); }
+.acceso-card .campo-label { margin-top: 12px; margin-bottom: 5px; }
+.acceso-card .btn-primary { margin-top: 16px; }
+.acceso-divisor { margin: 14px 0 10px; }
+@media (max-height: 740px) {
+  .acceso-panel-top { flex-wrap: nowrap; }
+  .acceso-panel-pill { display: none; }
+  .acceso-panel h1 { font-size: 27px; }
+  .acceso-card .acceso-nombre { font-size: 25px; }
+  .acceso-marca > img { width: 36px; height: 36px; }
+  .acceso-card input { padding-top: 10px; padding-bottom: 10px; }
+  .acceso-card .btn { padding-top: 10px; padding-bottom: 10px; }
+  .acceso-crear-cuenta { padding: 10px 12px; }
+  .acceso-panel-badge { padding: 5px 0; }
+}
+@media (max-width: 860px), (max-height: 540px) {
+  .acceso-fondo { padding: 12px; }
+  .acceso-tarjeta { max-width: 560px; flex-direction: row; border-radius: 18px; }
+  .acceso-panel { display: none; }
+  .acceso-formulario { flex: 1; padding: 18px 24px; }
+}
+@media (max-height: 560px) {
+  .acceso-marca > img, .acceso-slogan, .acceso-crear-cuenta { display: none; }
+  .acceso-marca { margin-bottom: 8px; }
+  .acceso-nombre { margin-top: 0; }
+  .acceso-divisor { margin: 8px 0; }
+  .acceso-card .campo-label { margin-top: 8px; }
+}
+/* Solo en ventanas extremadamente bajas se permite alcanzar todos los controles. */
+@media (max-height: 380px) {
+  .acceso-fondo { height: auto; min-height: 100dvh; }
+  .acceso-tarjeta { height: auto; min-height: 350px; }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "home-doctor",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "firebase:datos": "node src/Model/herramientas/cargar-base-firebase.mjs",
+    "test:reglas": "firebase emulators:exec --only firestore --project demo-home-doctor --config firebase.emuladores.json \"node tests/reglas.mjs\"",
+    "firebase:agenda": "node src/Model/herramientas/actualizar-agenda-firebase.mjs"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0",
+    "exceljs": "^4.4.0",
+    "firebase": "^12.19.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.56.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.2.8",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "vite": "^8.3.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.5",
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

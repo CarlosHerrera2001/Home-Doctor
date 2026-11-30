@@ -1,0 +1,80 @@
+/* Solo tema oscuro: negro y blanco, con detalles en granate y dorado. */
+:root[data-tema="oscuro"],
+:root[data-tema="oscuro"] .landing,
+:root[data-tema="oscuro"] .admin-shell,
+:root[data-tema="oscuro"] .admin-shell[data-portal] {
+  --marfil: #080808;
+  --marfil-osc: #343434;
+  --blanco: #151515;
+  --superficie: #151515;
+  --texto: #f5f5f5;
+  --onyx: #f5f5f5;
+  --gris: #c5c5c5;
+  --fondo-profundo: #050505;
+  --texto-sobre-oscuro: #fff;
+  --admin-navy: #050505;
+  --admin-accent: #802536;
+  --admin-accent-dark: #e2c06f;
+  --admin-accent-soft: #271318;
+  --oro: #e2c06f;
+  --oro-rgb: 226, 192, 111;
+  --oro-claro: #f4dda4;
+  --ambar: #e2c06f;
+  --esmeralda: #e2c06f;
+  --alerta: #f0a3a3;
+}
+:root[data-tema="oscuro"] body,
+:root[data-tema="oscuro"] .landing,
+:root[data-tema="oscuro"] .admin-shell { background: #080808; color: #f5f5f5; }
+:root[data-tema="oscuro"] .landing-nav,
+:root[data-tema="oscuro"] .admin-shell .admin-topbar { background: #0b0b0bf5; border-color: #343434; }
+:root[data-tema="oscuro"] .admin-shell .admin-sidebar { background: #050505; border-color: #343434; }
+:root[data-tema="oscuro"] .landing-logo,
+:root[data-tema="oscuro"] .landing-nav-links a,
+:root[data-tema="oscuro"] .landing-footer-logo,
+:root[data-tema="oscuro"] .landing-footer-desc,
+:root[data-tema="oscuro"] .landing-footer-links a { color: #f5f5f5; }
+:root[data-tema="oscuro"] .landing-section-tag,
+:root[data-tema="oscuro"] .landing-footer-titulo,
+:root[data-tema="oscuro"] .landing-hero-tag,
+:root[data-tema="oscuro"] .campo-label,
+:root[data-tema="oscuro"] .admin-shell .campo-label,
+:root[data-tema="oscuro"] .section-title > .dt-icon { color: #e2c06f; }
+:root[data-tema="oscuro"] .landing .btn-gold,
+:root[data-tema="oscuro"] .btn-primary,
+:root[data-tema="oscuro"] .landing-nav-links a:last-child { background: #802536; color: #fff; }
+:root[data-tema="oscuro"] .landing .btn-gold:hover,
+:root[data-tema="oscuro"] .btn-primary:hover,
+:root[data-tema="oscuro"] .landing-nav-links a:last-child:hover { background: #652331; color: #fff; }
+:root[data-tema="oscuro"] .landing .landing-btn-outline,
+:root[data-tema="oscuro"] .admin-shell .btn-outline,
+:root[data-tema="oscuro"] .selector-tema { background: #151515; border-color: #e2c06f; color: #f4dda4; }
+:root[data-tema="oscuro"] .admin-shell .admin-nav-item.on,
+:root[data-tema="oscuro"] .admin-shell .admin-nav-item.on:hover { background: #39151e; color: #fff; border-color: #802536; }
+:root[data-tema="oscuro"] .admin-shell .admin-nav-item.on .admin-nav-icon,
+:root[data-tema="oscuro"] .admin-shell .admin-logo-sub,
+:root[data-tema="oscuro"] .portal-nav-group { color: #e2c06f; }
+:root[data-tema="oscuro"] .admin-shell .admin-nav-item.on::after { background: #e2c06f; }
+:root[data-tema="oscuro"] .landing .landing-cta { background: #281014; border: 1px solid #802536; }
+:root[data-tema="oscuro"] .landing .landing-cta h2 { color: #fff; }
+:root[data-tema="oscuro"] .landing .landing-cta p { color: #e0e0e0; }
+:root[data-tema="oscuro"] .landing .landing-cta .btn-gold { background: #e2c06f; color: #111; }
+:root[data-tema="oscuro"] .landing .landing-cta .btn-gold:hover { background: #f4dda4; color: #111; }
+:root[data-tema="oscuro"] .landing .landing-footer { background: #080808; border-top-color: #802536; }
+:root[data-tema="oscuro"] .landing .landing-footer-bottom { background: #050505; color: #e0e0e0; border-top-color: #544525; }
+:root[data-tema="oscuro"] .landing-footer-links a:hover,
+:root[data-tema="oscuro"] .landing-nav a:hover { color: #e2c06f; }
+:root[data-tema="oscuro"] input::placeholder,
+:root[data-tema="oscuro"] textarea::placeholder { color: #aaa; }
+:root[data-tema="oscuro"] :focus-visible { outline-color: #e2c06f; }
+
+/* Separadores de secciones visibles, sin cambiar sus espacios ni distribución. */
+:root[data-tema="oscuro"] .landing .landing-accesos,
+:root[data-tema="oscuro"] .landing .landing-section,
+:root[data-tema="oscuro"] .landing .landing-footer,
+:root[data-tema="oscuro"] .landing .landing-footer-bottom {
+  box-shadow: inset 0 2px 0 #ffffff8c;
+}
+:root[data-tema="oscuro"] .landing .landing-nav,
+:root[data-tema="oscuro"] .admin-shell .admin-topbar { border-bottom: 2px solid #ffffff8c; }
+:root[data-tema="oscuro"] .admin-shell .admin-sidebar { border-right-color: #ffffff8c; }

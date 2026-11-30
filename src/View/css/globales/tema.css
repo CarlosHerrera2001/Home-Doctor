@@ -1,0 +1,67 @@
+/* Identidad compartida. Solo colores y marca; las medidas de las páginas se conservan. */
+:root, .landing, .admin-shell, .admin-shell[data-portal] {
+  --oro: #a73547;
+  --oro-rgb: 167, 53, 71;
+  --oro-claro: #e58e9c;
+  --admin-accent: #a73547;
+  --admin-accent-dark: #802536;
+  --admin-accent-soft: #f7e8eb;
+  --superficie: #ffffff;
+}
+:root[data-tema="oscuro"], :root[data-tema="oscuro"] .landing, :root[data-tema="oscuro"] .admin-shell {
+  --oro: #b84457;
+  --oro-rgb: 184, 68, 87;
+  --oro-claro: #efa7b2;
+  --admin-accent: #b84457;
+  --admin-accent-dark: #f1a7b3;
+  --admin-accent-soft: #3b252b;
+  --superficie: #211d20;
+  --esmeralda: #e6a4af;
+  --alerta: #ee9288;
+  --ambar: #dfbd77;
+}
+/* Paletas RGB antiguas, usadas en transparencias de botones y sombras. */
+.admin-shell .admin-logo-word { font-size: 12px; letter-spacing: .25px; max-width: 160px; line-height: 1.4; }
+.admin-shell .admin-logo-mark { background: transparent; letter-spacing: 0; flex-shrink: 0; }
+.landing-logo { gap: 9px; }
+.landing-logo > span { font-size: clamp(12px, 1.6vw, 20px); letter-spacing: -.4px; }
+.acceso-panel-logo .word { font-size: 14px; letter-spacing: .2px; }
+.acceso-nombre { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.4px; }
+.selector-tema {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 10px 14px; border-radius: 24px;
+  background: var(--superficie); color: var(--texto); border: 1px solid var(--marfil-osc);
+  font: 500 12px var(--sans); cursor: pointer; box-shadow: 0 3px 16px #00000012;
+}
+.selector-tema:hover { border-color: var(--admin-accent); }
+.selector-tema-flotante { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 1100; }
+html { scroll-padding-bottom: 80px; }
+:root[data-tema="oscuro"] input, :root[data-tema="oscuro"] select, :root[data-tema="oscuro"] textarea { color-scheme: dark; }
+:root[data-tema="oscuro"] input::placeholder, :root[data-tema="oscuro"] textarea::placeholder { color: #b4a5aa; }
+:root[data-tema="oscuro"] .btn-primary, :root[data-tema="oscuro"] .btn-gold { color: #fff; }
+:root[data-tema="oscuro"] a:not(.btn):not(.admin-nav-item):not(.back-link) { text-decoration-color: currentColor; }
+@media (max-width: 560px) { .selector-tema { min-height: 42px; } .selector-tema-flotante { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); } }
+@media print { .selector-tema { display: none; } }
+
+:root { --fondo-profundo: #17151a; --texto-sobre-oscuro: #f9f4f5; }
+.landing .landing-footer {
+  background: #802536;
+  border-top-color: #652331;
+  padding: 0;
+}
+.landing .landing-footer-inner { max-width: 1196px; padding: 48px 48px 20px; }
+.landing .landing-footer-logo,
+.landing .landing-footer-titulo,
+.landing .landing-footer-links a,
+.landing .landing-footer-desc { color: #fff; }
+.landing .landing-footer-bottom {
+  background: #fff;
+  color: #111;
+  border-top-color: #e5dadd;
+  padding: 26px 24px;
+  margin-top: 0;
+}
+.landing .landing-footer-links a:hover { color: #f5cbd3; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 560px) { .landing .landing-footer-inner { padding: 32px 24px 20px; } }
+:root[data-tema="oscuro"] .btn-primary { background: var(--admin-accent); color: #fff; }
+:root[data-tema="oscuro"] .btn-danger { background: #a93d39; color: #fff; }

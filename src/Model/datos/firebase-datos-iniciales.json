@@ -1,0 +1,615 @@
+{
+  "projectId": "escuadron-mapache",
+  "documentos": {
+    "carreras/medico": {
+      "nombre": "Médico"
+    },
+    "tiposProfesion/medicina-general": {
+      "nombre": "Medicina general",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-familiar": {
+      "nombre": "Medicina familiar",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-interna": {
+      "nombre": "Medicina interna",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-pediatria": {
+      "nombre": "Pediatría",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-ginecologia-y-obstetricia": {
+      "nombre": "Ginecología y obstetricia",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cardiologia": {
+      "nombre": "Cardiología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-dermatologia": {
+      "nombre": "Dermatología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-neurologia": {
+      "nombre": "Neurología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-psiquiatria": {
+      "nombre": "Psiquiatría",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-traumatologia-y-ortopedia": {
+      "nombre": "Traumatología y ortopedia",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-general": {
+      "nombre": "Cirugía general",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-anestesiologia": {
+      "nombre": "Anestesiología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-oftalmologia": {
+      "nombre": "Oftalmología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-otorrinolaringologia": {
+      "nombre": "Otorrinolaringología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-urologia": {
+      "nombre": "Urología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-gastroenterologia": {
+      "nombre": "Gastroenterología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-endocrinologia": {
+      "nombre": "Endocrinología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-nefrologia": {
+      "nombre": "Nefrología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-neumologia": {
+      "nombre": "Neumología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-reumatologia": {
+      "nombre": "Reumatología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-hematologia-y-medicina-transfusional": {
+      "nombre": "Hematología y medicina transfusional",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-oncologia-clinica": {
+      "nombre": "Oncología clínica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-infectologia": {
+      "nombre": "Infectología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-geriatria": {
+      "nombre": "Geriatría",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-fisica-y-rehabilitacion": {
+      "nombre": "Medicina física y rehabilitación",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-del-trabajo": {
+      "nombre": "Medicina del trabajo",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-legal-y-forense": {
+      "nombre": "Medicina legal y forense",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-del-deporte": {
+      "nombre": "Medicina del deporte",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-emergenciologia": {
+      "nombre": "Emergenciología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-critica-y-terapia-intensiva": {
+      "nombre": "Medicina crítica y terapia intensiva",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-imagenologia": {
+      "nombre": "Imagenología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-anatomia-patologica": {
+      "nombre": "Anatomía patológica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-alergologia-e-inmunologia-clinica": {
+      "nombre": "Alergología e inmunología clínica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cuidados-paliativos": {
+      "nombre": "Cuidados paliativos",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-salud-publica": {
+      "nombre": "Salud pública",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-neonatologia": {
+      "nombre": "Neonatología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cardiologia-pediatrica": {
+      "nombre": "Cardiología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-neurologia-pediatrica": {
+      "nombre": "Neurología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-nefrologia-pediatrica": {
+      "nombre": "Nefrología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-gastroenterologia-pediatrica": {
+      "nombre": "Gastroenterología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-endocrinologia-pediatrica": {
+      "nombre": "Endocrinología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-infectologia-pediatrica": {
+      "nombre": "Infectología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-neumologia-pediatrica": {
+      "nombre": "Neumología pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-terapia-intensiva-pediatrica": {
+      "nombre": "Terapia intensiva pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-pediatrica": {
+      "nombre": "Cirugía pediátrica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-cardiovascular": {
+      "nombre": "Cirugía cardiovascular",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-toracica": {
+      "nombre": "Cirugía torácica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-vascular": {
+      "nombre": "Cirugía vascular",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-neurocirugia": {
+      "nombre": "Neurocirugía",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-plastica-y-reconstructiva": {
+      "nombre": "Cirugía plástica y reconstructiva",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-cirugia-oncologica": {
+      "nombre": "Cirugía oncológica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-coloproctologia": {
+      "nombre": "Coloproctología",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-materno-fetal": {
+      "nombre": "Medicina materno-fetal",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-ginecologia-oncologica": {
+      "nombre": "Ginecología oncológica",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-medicina-reproductiva": {
+      "nombre": "Medicina reproductiva",
+      "profesion": "Médico"
+    },
+    "tiposProfesion/medico-psiquiatria-infantil-y-de-la-adolescencia": {
+      "nombre": "Psiquiatría infantil y de la adolescencia",
+      "profesion": "Médico"
+    },
+    "carreras/odontologo": {
+      "nombre": "Odontólogo"
+    },
+    "tiposProfesion/odontologia-general": {
+      "nombre": "Odontología general",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-ortodoncia-y-ortopedia-dentomaxilar": {
+      "nombre": "Ortodoncia y ortopedia dentomaxilar",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-endodoncia": {
+      "nombre": "Endodoncia",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-periodoncia": {
+      "nombre": "Periodoncia",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-odontopediatria": {
+      "nombre": "Odontopediatría",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-rehabilitacion-oral": {
+      "nombre": "Rehabilitación oral",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-implantologia-oral": {
+      "nombre": "Implantología oral",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-cirugia-bucal": {
+      "nombre": "Cirugía bucal",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-cirugia-bucomaxilofacial": {
+      "nombre": "Cirugía bucomaxilofacial",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-patologia-oral": {
+      "nombre": "Patología oral",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-radiologia-oral-y-maxilofacial": {
+      "nombre": "Radiología oral y maxilofacial",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-odontologia-restauradora": {
+      "nombre": "Odontología restauradora",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-odontologia-preventiva": {
+      "nombre": "Odontología preventiva",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-odontologia-legal-y-forense": {
+      "nombre": "Odontología legal y forense",
+      "profesion": "Odontólogo"
+    },
+    "tiposProfesion/odontologo-odontogeriatria": {
+      "nombre": "Odontogeriatría",
+      "profesion": "Odontólogo"
+    },
+    "carreras/psicologo": {
+      "nombre": "Psicólogo"
+    },
+    "tiposProfesion/psicologia-clinica": {
+      "nombre": "Psicología clínica",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-de-la-salud": {
+      "nombre": "Psicología de la salud",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-infantil-y-de-la-adolescencia": {
+      "nombre": "Psicología infantil y de la adolescencia",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-educativa": {
+      "nombre": "Psicología educativa",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-organizacional": {
+      "nombre": "Psicología organizacional",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-social-y-comunitaria": {
+      "nombre": "Psicología social y comunitaria",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-neuropsicologia": {
+      "nombre": "Neuropsicología",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-juridica-y-forense": {
+      "nombre": "Psicología jurídica y forense",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicologia-del-deporte": {
+      "nombre": "Psicología del deporte",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-psicogerontologia": {
+      "nombre": "Psicogerontología",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-terapia-de-pareja-y-familia": {
+      "nombre": "Terapia de pareja y familia",
+      "profesion": "Psicólogo"
+    },
+    "tiposProfesion/psicologo-atencion-de-adicciones": {
+      "nombre": "Atención de adicciones",
+      "profesion": "Psicólogo"
+    },
+    "carreras/nutricionista": {
+      "nombre": "Nutricionista"
+    },
+    "tiposProfesion/nutricion-clinica": {
+      "nombre": "Nutrición clínica",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-deportiva": {
+      "nombre": "Nutrición deportiva",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-materno-infantil": {
+      "nombre": "Nutrición materno-infantil",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-pediatrica": {
+      "nombre": "Nutrición pediátrica",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-geriatrica": {
+      "nombre": "Nutrición geriátrica",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-renal": {
+      "nombre": "Nutrición renal",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-oncologica": {
+      "nombre": "Nutrición oncológica",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-nutricion-comunitaria": {
+      "nombre": "Nutrición comunitaria",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-alimentacion-y-nutricion-en-diabetes": {
+      "nombre": "Alimentación y nutrición en diabetes",
+      "profesion": "Nutricionista"
+    },
+    "tiposProfesion/nutricionista-soporte-nutricional": {
+      "nombre": "Soporte nutricional",
+      "profesion": "Nutricionista"
+    },
+    "carreras/enfermero": {
+      "nombre": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-general": {
+      "nombre": "Enfermería general",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-comunitaria": {
+      "nombre": "Enfermería comunitaria",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-pediatrica": {
+      "nombre": "Enfermería pediátrica",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-neonatal": {
+      "nombre": "Enfermería neonatal",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-en-cuidados-intensivos": {
+      "nombre": "Enfermería en cuidados intensivos",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-de-urgencias": {
+      "nombre": "Enfermería de urgencias",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-quirurgica": {
+      "nombre": "Enfermería quirúrgica",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-en-salud-mental": {
+      "nombre": "Enfermería en salud mental",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-geriatrica": {
+      "nombre": "Enfermería geriátrica",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-oncologica": {
+      "nombre": "Enfermería oncológica",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-materno-infantil": {
+      "nombre": "Enfermería materno-infantil",
+      "profesion": "Enfermero"
+    },
+    "tiposProfesion/enfermero-enfermeria-en-salud-ocupacional": {
+      "nombre": "Enfermería en salud ocupacional",
+      "profesion": "Enfermero"
+    },
+    "carreras/fisioterapeuta-y-kinesiologo": {
+      "nombre": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-general": {
+      "nombre": "Fisioterapia general",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-musculoesqueletica": {
+      "nombre": "Fisioterapia musculoesquelética",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-neurologica": {
+      "nombre": "Fisioterapia neurológica",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-respiratoria": {
+      "nombre": "Fisioterapia respiratoria",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-deportiva": {
+      "nombre": "Fisioterapia deportiva",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-pediatrica": {
+      "nombre": "Fisioterapia pediátrica",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-fisioterapia-geriatrica": {
+      "nombre": "Fisioterapia geriátrica",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-rehabilitacion-cardiaca": {
+      "nombre": "Rehabilitación cardiaca",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-rehabilitacion-del-suelo-pelvico": {
+      "nombre": "Rehabilitación del suelo pélvico",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "tiposProfesion/fisioterapeuta-y-kinesiologo-rehabilitacion-postoperatoria": {
+      "nombre": "Rehabilitación postoperatoria",
+      "profesion": "Fisioterapeuta y kinesiólogo"
+    },
+    "carreras/quimico-farmaceutico": {
+      "nombre": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-farmacia-comunitaria": {
+      "nombre": "Farmacia comunitaria",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-farmacia-hospitalaria": {
+      "nombre": "Farmacia hospitalaria",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-farmacia-clinica": {
+      "nombre": "Farmacia clínica",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-farmacologia": {
+      "nombre": "Farmacología",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-farmacovigilancia": {
+      "nombre": "Farmacovigilancia",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-tecnologia-farmaceutica": {
+      "nombre": "Tecnología farmacéutica",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-toxicologia": {
+      "nombre": "Toxicología",
+      "profesion": "Químico farmacéutico"
+    },
+    "tiposProfesion/quimico-farmaceutico-atencion-farmaceutica": {
+      "nombre": "Atención farmacéutica",
+      "profesion": "Químico farmacéutico"
+    },
+    "carreras/bioquimico": {
+      "nombre": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-bioquimica-clinica": {
+      "nombre": "Bioquímica clínica",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-microbiologia-clinica": {
+      "nombre": "Microbiología clínica",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-hematologia-de-laboratorio": {
+      "nombre": "Hematología de laboratorio",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-inmunologia-de-laboratorio": {
+      "nombre": "Inmunología de laboratorio",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-biologia-molecular": {
+      "nombre": "Biología molecular",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-parasitologia": {
+      "nombre": "Parasitología",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-toxicologia-clinica": {
+      "nombre": "Toxicología clínica",
+      "profesion": "Bioquímico"
+    },
+    "tiposProfesion/bioquimico-gestion-de-laboratorio-clinico": {
+      "nombre": "Gestión de laboratorio clínico",
+      "profesion": "Bioquímico"
+    },
+    "carreras/tecnologo-medico": {
+      "nombre": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-laboratorio-clinico": {
+      "nombre": "Laboratorio clínico",
+      "profesion": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-radiologia-e-imagenologia": {
+      "nombre": "Radiología e imagenología",
+      "profesion": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-tomografia-computarizada": {
+      "nombre": "Tomografía computarizada",
+      "profesion": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-resonancia-magnetica": {
+      "nombre": "Resonancia magnética",
+      "profesion": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-medicina-nuclear": {
+      "nombre": "Medicina nuclear",
+      "profesion": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-radioterapia": {
+      "nombre": "Radioterapia",
+      "profesion": "Tecnólogo médico"
+    },
+    "tiposProfesion/tecnologo-medico-neurofisiologia-clinica": {
+      "nombre": "Neurofisiología clínica",
+      "profesion": "Tecnólogo médico"
+    },
+    "carreras/fonoaudiologo": {
+      "nombre": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-fonoaudiologia-general": {
+      "nombre": "Fonoaudiología general",
+      "profesion": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-audiologia": {
+      "nombre": "Audiología",
+      "profesion": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-lenguaje-infantil": {
+      "nombre": "Lenguaje infantil",
+      "profesion": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-trastornos-del-habla": {
+      "nombre": "Trastornos del habla",
+      "profesion": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-trastornos-de-la-voz": {
+      "nombre": "Trastornos de la voz",
+      "profesion": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-trastornos-de-la-deglucion": {
+      "nombre": "Trastornos de la deglución",
+      "profesion": "Fonoaudiólogo"
+    },
+    "tiposProfesion/fonoaudiologo-rehabilitacion-de-la-comunicacion": {
+      "nombre": "Rehabilitación de la comunicación",
+      "profesion": "Fonoaudiólogo"
+    }
+  }
+}

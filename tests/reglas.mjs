@@ -1,0 +1,5 @@
+await import('./documentos-reglas.mjs')
+await import('./agenda-reglas.mjs')
+await import('./migracion-reglas.mjs')
+await import('./laboratorios-reglas.mjs')
+await import('./informes-laboratorio-reglas.mjs')

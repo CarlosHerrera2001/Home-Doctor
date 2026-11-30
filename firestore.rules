@@ -1,0 +1,636 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function datosUsuarioActual() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function esAdmin() {
+      return estaAutenticado() && datosUsuarioActual().rol == 'administrador';
+    }
+
+    // El super admin es un administrador con el campo `superadmin: true` en su documento de "usuarios"
+    // (se marca a mano en Firebase Console). Es el único que puede crear otras cuentas de administrador.
+    function esSuperAdmin() {
+      return esAdmin() && datosUsuarioActual().get('superadmin', false) == true;
+    }
+
+    function esProfesional() {
+      return estaAutenticado() && datosUsuarioActual().rol == 'profesional';
+    }
+
+    function esPaciente() {
+      return estaAutenticado() && datosUsuarioActual().rol == 'paciente';
+    }
+
+    function esPropietario(uid) {
+      return estaAutenticado() && request.auth.uid == uid;
+    }
+
+    // Perfil de cada usuario (paciente, profesional o administrador).
+    // Cualquier persona autenticada puede leer perfiles (necesario para
+    // mostrar el perfil público del doctor, o el del paciente al doctor).
+    //
+    // Crear:
+    //  - Al registrarse, cada persona solo puede crear SU perfil como paciente (activo) o profesional
+    //    (pendiente de revisión): nadie puede autoasignarse rol administrador ni superadmin.
+    //  - Un admin da de alta doctores y pacientes.
+    //  - Solo el super admin crea cuentas de administrador (y nunca otro super admin: ese campo se
+    //    marca a mano en Firebase Console).
+    // Actualizar:
+    //  - El super admin puede todo, salvo cambiar el campo superadmin.
+    //  - Un admin gestiona pacientes y doctores (aprobar, bloquear, reactivar), no a otros administradores.
+    //  - Cada persona edita sus propios datos, pero no su rol, estado, superadmin ni los datos de su bloqueo.
+    //  - Excepción: cuando su bloqueo temporal ya venció, la propia persona puede reactivar su cuenta
+    //    (vuelve al estado que tenía antes del bloqueo).
+    // Eliminar: un admin elimina pacientes y doctores; solo el super admin elimina administradores.
+    match /usuarios/{uid} {
+      allow read: if estaAutenticado();
+      allow create: if (
+          esPropietario(uid)
+          && !('superadmin' in request.resource.data)
+          && (
+            (request.resource.data.rol == 'paciente' && request.resource.data.estado == 'activo')
+            || (request.resource.data.rol == 'profesional' && request.resource.data.estado == 'pendiente')
+            || (request.resource.data.rol == 'laboratorio' && request.resource.data.estado == 'pendiente')
+          )
+        )
+        || (
+          esAdmin()
+          && !('superadmin' in request.resource.data)
+          && request.resource.data.rol in ['paciente', 'profesional']
+        )
+        || (esSuperAdmin() && !('superadmin' in request.resource.data) && request.resource.data.rol == 'administrador')
+        || (esProfesional() && !('superadmin' in request.resource.data) && request.resource.data.rol == 'paciente');
+      allow update: if (
+          esSuperAdmin()
+          && request.resource.data.get('superadmin', false) == resource.data.get('superadmin', false)
+        )
+        || (
+          esAdmin()
+          && resource.data.rol != 'administrador'
+          && request.resource.data.rol == resource.data.rol
+          && !('superadmin' in request.resource.data)
+        )
+        || (
+          esPropietario(uid)
+          && request.resource.data.rol == resource.data.rol
+          && request.resource.data.estado == resource.data.estado
+          && request.resource.data.get('superadmin', false) == resource.data.get('superadmin', false)
+          && request.resource.data.get('bloqueadoHasta', null) == resource.data.get('bloqueadoHasta', null)
+          && request.resource.data.get('estadoPrevio', null) == resource.data.get('estadoPrevio', null)
+        )
+        || (
+          esPropietario(uid)
+          && resource.data.estado == 'bloqueado_temporal'
+          && resource.data.get('bloqueadoHasta', null) != null
+          && resource.data.bloqueadoHasta <= request.time
+          && request.resource.data.estado == resource.data.get('estadoPrevio', 'activo')
+          && request.resource.data.rol == resource.data.rol
+          && request.resource.data.get('superadmin', false) == resource.data.get('superadmin', false)
+        );
+      allow delete: if (esAdmin() && resource.data.rol != 'administrador')
+        || (
+          esSuperAdmin()
+          && resource.data.rol == 'administrador'
+          && resource.data.get('superadmin', false) == false
+        );
+    }
+
+    function esLaboratorio() { return estaAutenticado() && datosUsuarioActual().rol == 'laboratorio'; }
+    function fichaLaboratorioValida(d) {
+      return d.nombre is string && d.nombre.size() > 0 && d.nombre.size() <= 120
+        && d.ubicacion is string && d.ubicacion.size() > 0 && d.ubicacion.size() <= 400
+        && d.telefono is string && d.telefono.size() >= 7
+        && d.fundacion is int && d.fundacion >= 1800 && d.fundacion <= request.time.year()
+        && d.fotoUrl is string && d.fotoUrl.size() > 0
+        && d.analisis is list && d.analisis.size() > 0 && d.analisis.size() <= 60
+        && d.galeria is list && d.galeria.size() <= 12 && d.redes is list && d.redes.size() <= 10
+        && (d.get('coordenadas',null) == null || (d.coordenadas is map
+          && d.coordenadas.lat is number && d.coordenadas.lng is number
+          && d.coordenadas.lat >= -90 && d.coordenadas.lat <= 90 && d.coordenadas.lng >= -180 && d.coordenadas.lng <= 180))
+        && d.get('placeId','') is string;
+    }
+    function agregadoCalificacionLaboratorio(id) {
+      let antes = get(/databases/$(database)/documents/laboratorios/$(id)).data;
+      let despues = getAfter(/databases/$(database)/documents/laboratorios/$(id)).data;
+      let tieneNota = exists(/databases/$(database)/documents/laboratorios/$(id)/calificaciones/$(request.auth.uid));
+      let anterior = tieneNota ? get(/databases/$(database)/documents/laboratorios/$(id)/calificaciones/$(request.auth.uid)).data.puntuacion : 0;
+      let nueva = getAfter(/databases/$(database)/documents/laboratorios/$(id)/calificaciones/$(request.auth.uid)).data;
+      return esPaciente() && datosUsuarioActual().estado == 'activo' && antes.habilitado == true
+        && nueva.puntuacion is int && nueva.puntuacion >= 1 && nueva.puntuacion <= 5 && nueva.fecha == request.time
+        && despues.totalCalificaciones == antes.get('totalCalificaciones',0) + (tieneNota ? 0 : 1)
+        && despues.sumaCalificaciones == antes.get('sumaCalificaciones',0) + nueva.puntuacion - anterior;
+    }
+    match /laboratorios/{uid} {
+      allow read: if estaAutenticado();
+      allow create: if esPropietario(uid)
+        && getAfter(/databases/$(database)/documents/usuarios/$(uid)).data.rol == 'laboratorio'
+        && fichaLaboratorioValida(request.resource.data)
+        && request.resource.data.habilitado == false && request.resource.data.membresiaHasta == null
+        && request.resource.data.get('totalCalificaciones',0) == 0 && request.resource.data.get('sumaCalificaciones',0) == 0
+        && request.resource.data.keys().hasOnly(['nombre','ubicacion','telefono','fundacion','fotoUrl','analisis','galeria','redes','actualizadoEn','creadoEn','habilitado','membresiaHasta','coordenadas','placeId','totalCalificaciones','sumaCalificaciones']);
+      allow update: if esAdmin() || (esPropietario(uid) && esLaboratorio()
+        && fichaLaboratorioValida(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre','ubicacion','telefono','fundacion','fotoUrl','analisis','galeria','redes','actualizadoEn','coordenadas','placeId']))
+        || (estaAutenticado() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalCalificaciones','sumaCalificaciones'])
+          && agregadoCalificacionLaboratorio(uid));
+      allow delete: if esAdmin();
+    }
+    match /laboratorios/{laboratorioId}/calificaciones/{uid} {
+      allow read: if esPropietario(uid) || esAdmin();
+      allow create, update: if esPropietario(uid) && esPaciente()
+        && request.resource.data.keys().hasOnly(['laboratorioId','usuarioId','puntuacion','fecha'])
+        && request.resource.data.laboratorioId == laboratorioId && request.resource.data.usuarioId == request.auth.uid
+        && request.resource.data.puntuacion is int && request.resource.data.puntuacion >= 1 && request.resource.data.puntuacion <= 5
+        && request.resource.data.fecha == request.time && agregadoCalificacionLaboratorio(laboratorioId);
+      allow delete: if false;
+    }
+    function precioLaboratorio(campo, respaldo) {
+      return exists(/databases/$(database)/documents/config/pagos)
+        ? get(/databases/$(database)/documents/config/pagos).data.get('laboratorios', {}).get(campo,respaldo) : respaldo;
+    }
+    match /membresiasLaboratorios/{id} {
+      allow read: if esAdmin() || (estaAutenticado() && resource.data.laboratorioId == request.auth.uid);
+      allow create: if esLaboratorio() && request.resource.data.laboratorioId == request.auth.uid
+        && datosUsuarioActual().estado in ['pendiente','activo']
+        && request.resource.data.estado == 'pendiente_pago'
+        && request.resource.data.comprobanteUrl == ''
+        && request.resource.data.precio is number
+        && ((request.resource.data.plan == 'mensual' && request.resource.data.precio == precioLaboratorio('precioMensual',100))
+          || (request.resource.data.plan == 'semestral' && request.resource.data.precio == precioLaboratorio('precioSemestral',500))
+          || (request.resource.data.plan == 'anual' && request.resource.data.precio == precioLaboratorio('precioAnual',1000)));
+      allow update: if esAdmin() || (esLaboratorio() && resource.data.laboratorioId == request.auth.uid
+        && resource.data.estado in ['pendiente_pago','rechazada'] && request.resource.data.estado == 'pago_en_revision'
+        && request.resource.data.comprobanteUrl is string && request.resource.data.comprobanteUrl.size() > 0
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','comprobanteUrl','fechaPago','motivoRechazo']));
+      allow delete: if esAdmin();
+    }
+    match /beneficiosMembresia/{id} {
+      allow read: if esAdmin();
+      allow create: if esAdmin() && request.resource.data.administradorId == request.auth.uid
+        && request.resource.data.meses is int && request.resource.data.meses >= 1 && request.resource.data.meses <= 24
+        && request.resource.data.motivo is string && request.resource.data.motivo.size() > 0
+        && request.resource.data.tipo in ['profesional','laboratorio'] && request.resource.data.creadoEn == request.time;
+      allow update, delete: if false;
+    }
+    function conversacionLaboratorioValida(convId,c) {
+      let lab = get(/databases/$(database)/documents/laboratorios/$(c.laboratorioId)).data;
+      let cuentaLab = get(/databases/$(database)/documents/usuarios/$(c.laboratorioId)).data;
+      let cliente = get(/databases/$(database)/documents/usuarios/$(c.clienteId)).data;
+      return c.tipo == 'laboratorio' && c.clienteId != c.laboratorioId
+        && convId == c.clienteId + '_' + c.laboratorioId
+        && c.participantes == [c.clienteId,c.laboratorioId] && request.auth.uid in c.participantes
+        && c.pacienteId == c.clienteId && c.doctorId == c.laboratorioId
+        && cuentaLab.rol == 'laboratorio' && cuentaLab.estado == 'activo'
+        && cliente.rol in ['paciente','profesional'] && cliente.estado == 'activo'
+        && lab.habilitado == true && lab.membresiaHasta > request.time;
+    }
+    function mensajeLaboratorio(convId,mensajeId) {
+      let conv = getAfter(/databases/$(database)/documents/conversaciones/$(convId)).data;
+      let m = request.resource.data;
+      return conversacionLaboratorioValida(convId,conv) && m.de == request.auth.uid
+        && m.tipoConversacion == 'laboratorio' && m.laboratorioId == conv.laboratorioId
+        && m.tipo in ['texto','imagen','audio','video','documento']
+        && m.texto is string && m.texto.size() <= 10000 && m.fecha == request.time
+        && conv.ultimoMensajeId == mensajeId && conv.ultimoDe == request.auth.uid;
+    }
+
+    // Datos profesionales extendidos (especialidad, carnet, disponibilidad, etc.).
+    // Un paciente que califica al doctor solo puede tocar su promedio y el total de calificaciones
+    // (nada más de su ficha), y el promedio tiene que estar entre 0 y 5.
+    match /profesionales/{uid} {
+      allow read: if estaAutenticado();
+      allow create: if esPropietario(uid) || esAdmin();
+      allow update: if esPropietario(uid) || esAdmin() || (
+        esPaciente()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['calificacionPromedio', 'totalCalificaciones'])
+        && request.resource.data.calificacionPromedio is number
+        && request.resource.data.calificacionPromedio >= 0
+        && request.resource.data.calificacionPromedio <= 5
+        && request.resource.data.totalCalificaciones is int
+        && request.resource.data.totalCalificaciones >= 0
+      );
+      allow delete: if esAdmin();
+    }
+
+    // La consulta que el paciente cita como prueba de haber atendido con ese doctor, ya finalizada.
+    function consultaFinalizadaValida(pacienteId, doctorId, consultaId) {
+      let consulta = get(/databases/$(database)/documents/consultas/$(consultaId)).data;
+      return consulta.pacienteId == pacienteId && consulta.doctorId == doctorId && consulta.estado == 'finalizada';
+    }
+
+    // Calificaciones de los pacientes a los doctores (1 a 5 estrellas y un comentario opcional).
+    // Hay una sola por paciente y doctor: el id del documento es "{doctorId}_{pacienteId}", y cada
+    // paciente solo puede crear o cambiar la suya. Solo se puede calificar si ya hubo una consulta
+    // finalizada con ese doctor (se referencia su id en "consultaId" y se verifica aquí).
+    match /calificaciones/{id} {
+      allow read: if estaAutenticado();
+      allow create: if esPaciente()
+        && request.resource.data.pacienteId == request.auth.uid
+        && id == request.resource.data.doctorId + '_' + request.auth.uid
+        && request.resource.data.estrellas is int
+        && request.resource.data.estrellas >= 1
+        && request.resource.data.estrellas <= 5
+        && request.resource.data.consultaId is string
+        && consultaFinalizadaValida(request.auth.uid, request.resource.data.doctorId, request.resource.data.consultaId);
+      allow update: if (
+          esPaciente()
+          && resource.data.pacienteId == request.auth.uid
+          && request.resource.data.pacienteId == request.auth.uid
+          && request.resource.data.doctorId == resource.data.doctorId
+          && request.resource.data.estrellas is int
+          && request.resource.data.estrellas >= 1
+          && request.resource.data.estrellas <= 5
+          && request.resource.data.consultaId is string
+          && consultaFinalizadaValida(request.auth.uid, resource.data.doctorId, request.resource.data.consultaId)
+        )
+        || (
+          // El admin puede ocultar un comentario denunciado (no se borra de la base de datos,
+          // solo deja de mostrarse) — nunca puede tocar el texto, las estrellas ni nada más.
+          esAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['oculto'])
+        );
+      allow delete: if esAdmin();
+    }
+
+    // Catálogo de especialidades: lo administra solo el equipo de DocTop.
+    match /tiposProfesion/{id} {
+      // Lectura pública: el formulario de registro profesional (sin sesión todavía) necesita
+      // mostrar las categorías para elegir especialidad.
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Carreras/profesiones adicionales a las 4 de siempre (Médico, Odontólogo, Psicólogo,
+    // Nutricionista), para cuando se necesite sumar una nueva (ej. Farmacéutico).
+    match /carreras/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Denuncias: cualquiera puede crear una a su propio nombre;
+    // solo el admin puede leerlas y resolverlas.
+    match /reportes/{id} {
+      allow create: if estaAutenticado()
+        && request.resource.data.denuncianteId == request.auth.uid
+        && request.resource.data.denunciadoId is string
+        && exists(/databases/$(database)/documents/usuarios/$(request.resource.data.denunciadoId));
+      allow read, update, delete: if esAdmin();
+    }
+
+    // Apelaciones de usuarios bloqueados: cada usuario puede crear y leer las suyas;
+    // solo el admin las resuelve (aceptar = levantar el bloqueo, o rechazar).
+    match /apelaciones/{id} {
+      allow create: if estaAutenticado() && request.resource.data.usuarioId == request.auth.uid;
+      allow read: if esAdmin() || (estaAutenticado() && resource.data.usuarioId == request.auth.uid);
+      allow update, delete: if esAdmin();
+    }
+
+    function participaConsulta(c) { return estaAutenticado() && request.auth.uid in [c.pacienteId,c.doctorId]; }
+    function pagoEnviado(c) { return c.estado in ['pago_en_revision','habilitada','finalizada']; }
+    function enHorario(c) { return c.estado == 'habilitada' && request.time >= c.inicio && request.time < c.fin; }
+    function puedeEnviarChat(c) {
+      return participaConsulta(c) && pagoEnviado(c) && (
+        request.auth.uid == c.doctorId || c.get('doctorRespondio',false) == true
+        || enHorario(c) || (c.estado == 'pago_en_revision' && c.get('mensajesPrevios',0) < 3)
+      );
+    }
+    function enMigracionAgenda() {
+      return !exists(/databases/$(database)/documents/config/agenda)
+        || get(/databases/$(database)/documents/config/agenda).data.get('versionReservas',0) != 1;
+    }
+    function vinculoConsulta(convId,d) {
+      let c = getAfter(/databases/$(database)/documents/consultas/$(d.consultaId)).data;
+      return c.conversacionId == convId && d.pacienteId == c.pacienteId && d.doctorId == c.doctorId
+        && d.participantes == [c.pacienteId,c.doctorId] && request.auth.uid == c.pacienteId
+        && !exists(/databases/$(database)/documents/consultas/$(d.consultaId));
+    }
+    function mensajeDeConsulta(convId,mensajeId) {
+      let m = request.resource.data;
+      let c = get(/databases/$(database)/documents/consultas/$(m.consultaId)).data;
+      let n = getAfter(/databases/$(database)/documents/consultas/$(m.consultaId)).data;
+      let conv = getAfter(/databases/$(database)/documents/conversaciones/$(convId)).data;
+      return puedeEnviarChat(c) && c.conversacionId == convId && conv.consultaId == m.consultaId
+        && m.de == request.auth.uid && conv.ultimoMensajeId == mensajeId
+        && n.ultimoMensajeChatId == mensajeId && n.ultimoMensajeChatConvId == convId;
+    }
+    match /conversaciones/{convId} {
+      allow read: if estaAutenticado() && (request.auth.uid in convId.split('_') || request.auth.uid in resource.data.participantes || esAdmin());
+      allow create: if estaAutenticado() && (
+        (request.resource.data.get('tipo','') == 'laboratorio' && conversacionLaboratorioValida(convId,request.resource.data))
+        || (request.resource.data.get('tipo','') != 'laboratorio' && vinculoConsulta(convId,request.resource.data))
+        || (esSuperAdmin() && enMigracionAgenda())
+      );
+      allow update: if estaAutenticado() && (
+        (resource.data.get('tipo','') != 'laboratorio' && vinculoConsulta(convId,request.resource.data)
+          && get(/databases/$(database)/documents/consultas/$(resource.data.consultaId)).data.estado in ['cancelada','finalizada','rechazada'])
+        || (request.auth.uid in resource.data.participantes
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ultimoMensaje','ultimoDe','ultimaFecha','ultimoMensajeId'])
+          && !exists(/databases/$(database)/documents/conversaciones/$(convId)/mensajes/$(request.resource.data.ultimoMensajeId))
+          && getAfter(/databases/$(database)/documents/conversaciones/$(convId)/mensajes/$(request.resource.data.ultimoMensajeId)).data.de == request.auth.uid)
+        || (esSuperAdmin() && enMigracionAgenda())
+      );
+      match /mensajes/{mensajeId} {
+        allow read: if estaAutenticado() && (request.auth.uid in convId.split('_') || esAdmin());
+        allow create: if estaAutenticado() && (
+          (getAfter(/databases/$(database)/documents/conversaciones/$(convId)).data.get('tipo','') == 'laboratorio' && mensajeLaboratorio(convId,mensajeId))
+          || (getAfter(/databases/$(database)/documents/conversaciones/$(convId)).data.get('tipo','') != 'laboratorio' && mensajeDeConsulta(convId,mensajeId)));
+      }
+    }
+
+    function laboratorioEmisorActivo() {
+      let lab = get(/databases/$(database)/documents/laboratorios/$(request.auth.uid)).data;
+      return esLaboratorio() && datosUsuarioActual().estado == 'activo'
+        && lab.habilitado == true && lab.membresiaHasta > request.time;
+    }
+    function textoInforme(valor, limite) { return valor is string && valor.size() <= limite; }
+    function referenciaLaboratorioValida(r) {
+      return r.keys().hasOnly(['prueba','unidad','metodo','muestra','contexto','sexo','edadUnidad','min','max','referencia','fuente','validado','actualizadoEn'])
+        && textoInforme(r.prueba,120) && r.prueba.size()>0
+        && textoInforme(r.unidad,120) && r.unidad.size()>0
+        && textoInforme(r.metodo,120) && r.metodo.size()>0
+        && textoInforme(r.muestra,120) && r.muestra.size()>0
+        && textoInforme(r.contexto,120) && r.contexto.size()>0
+        && r.sexo in ['todos','Masculino','Femenino'] && r.edadUnidad in ['dias','meses','anos']
+        && r.min is int && r.min>=0 && r.min<=100000
+        && (r.max == '' || (r.max is int && r.max>r.min && r.max<=100000))
+        && textoInforme(r.referencia,500) && r.referencia.size()>0
+        && textoInforme(r.fuente,500) && r.fuente.size()>0
+        && r.validado == true && r.actualizadoEn == request.time;
+    }
+    match /laboratorios/{uid}/referencias/{referenciaId} {
+      allow read: if esPropietario(uid) && esLaboratorio();
+      allow create, update: if esPropietario(uid) && laboratorioEmisorActivo() && referenciaLaboratorioValida(request.resource.data);
+      allow delete: if esPropietario(uid) && laboratorioEmisorActivo();
+    }
+    function informeLaboratorioValido(d) {
+      let lab = get(/databases/$(database)/documents/laboratorios/$(request.auth.uid)).data;
+      return d.keys().hasOnly(['laboratorioId','pacienteId','fechaLocal','modo','tipoAnalisis','paciente','responsable','laboratorio','observaciones','adjunto','resultados','revisado','fecha','actualizadoEn'])
+        && d.laboratorioId == request.auth.uid && d.pacienteId is string
+        && (d.pacienteId == '' || get(/databases/$(database)/documents/usuarios/$(d.pacienteId)).data.rol == 'paciente')
+        && d.fecha is timestamp && d.actualizadoEn == request.time
+        && d.fechaLocal is string && d.fechaLocal.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.paciente.keys().hasOnly(['nombre','documento','nacimiento','sexo','email'])
+        && textoInforme(d.paciente.nombre,160) && d.paciente.nombre.size()>0
+        && textoInforme(d.paciente.documento,50) && d.paciente.documento.size()>0
+        && d.paciente.nacimiento is string && d.paciente.nacimiento.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.paciente.sexo in ['Masculino','Femenino','No especificado'] && textoInforme(d.paciente.email,160)
+        && d.responsable.keys().hasOnly(['nombre','registro','especialidad'])
+        && textoInforme(d.responsable.nombre,160) && d.responsable.nombre.size()>0
+        && textoInforme(d.responsable.registro,80) && d.responsable.registro.size()>0
+        && textoInforme(d.responsable.especialidad,120)
+        && d.laboratorio.keys().hasOnly(['nombre','ubicacion','telefono','email','fundacion'])
+        && d.laboratorio.nombre == lab.nombre && d.laboratorio.ubicacion == lab.ubicacion
+        && d.laboratorio.telefono == lab.telefono && d.laboratorio.fundacion == lab.fundacion && textoInforme(d.laboratorio.email,160)
+        && textoInforme(d.observaciones,4000) && d.revisado == true
+        && d.resultados is list && d.resultados.size()<=100 && textoInforme(d.tipoAnalisis,120)
+        && ((d.modo == 'formulario' && d.resultados.size()>0 && d.adjunto == null)
+          || (d.modo == 'pdf' && d.resultados.size()==0 && d.tipoAnalisis.size()>0
+            && d.adjunto is map && d.adjunto.cifrada == true && d.adjunto.formatoCifrado == 'png-rgb-v1'
+            && d.adjunto.tipo == 'application/pdf' && d.adjunto.longitud is int && d.adjunto.longitud>0 && d.adjunto.longitud<=5242896
+            && d.adjunto.url is string && d.adjunto.url.matches('https://res[.]cloudinary[.]com/.*')
+            && d.adjunto.clave is string && d.adjunto.iv is string));
+    }
+    match /informesLaboratorio/{id} {
+      allow read: if estaAutenticado() && (resource.data.laboratorioId == request.auth.uid || resource.data.pacienteId == request.auth.uid);
+      allow create: if laboratorioEmisorActivo() && informeLaboratorioValido(request.resource.data) && request.resource.data.fecha == request.time;
+      allow update: if laboratorioEmisorActivo() && resource.data.laboratorioId == request.auth.uid
+        && informeLaboratorioValido(request.resource.data)
+        && request.resource.data.pacienteId == resource.data.pacienteId && request.resource.data.fecha == resource.data.fecha
+        && request.resource.data.fechaLocal == resource.data.fechaLocal;
+    }
+
+    // Informes médicos: los crea y edita solo el doctor que los escribió; el paciente puede leer
+    // (no editar) los suyos para ver diagnóstico y tratamiento recetado.
+    match /informes/{id} {
+      allow read: if estaAutenticado()
+        && (resource.data.doctorId == request.auth.uid || resource.data.pacienteId == request.auth.uid);
+      allow create: if esProfesional()
+        && request.resource.data.doctorId == request.auth.uid
+        && request.resource.data.pacienteId is string;
+      allow update: if esProfesional()
+        && resource.data.doctorId == request.auth.uid
+        && request.resource.data.doctorId == resource.data.doctorId
+        && request.resource.data.pacienteId == resource.data.pacienteId;
+    }
+
+    // Recetas: el paciente únicamente lee/descarga; solo su doctor autor escribe.
+    match /recetas/{id} {
+      allow read: if estaAutenticado() && (resource.data.doctorId == request.auth.uid || resource.data.pacienteId == request.auth.uid);
+      allow create: if esProfesional() && request.resource.data.doctorId == request.auth.uid
+        && request.resource.data.pacienteId is string
+        && request.resource.data.medicamentos is list
+        && request.resource.data.medicamentos.size() > 0 && request.resource.data.medicamentos.size() <= 30;
+      allow update: if esProfesional() && resource.data.doctorId == request.auth.uid
+        && request.resource.data.doctorId == resource.data.doctorId
+        && request.resource.data.pacienteId == resource.data.pacienteId
+        && request.resource.data.medicamentos is list
+        && request.resource.data.medicamentos.size() > 0 && request.resource.data.medicamentos.size() <= 30;
+    }
+
+    // Consultas: el paciente solicita una consulta a un doctor (elige modalidad y ve el costo),
+    // sube su comprobante de pago por QR, y un admin valida o rechaza ese comprobante.
+    // Solo paciente/doctor involucrados y el admin pueden leerla.
+    function inicioEsperado(d) {
+      let f = d.fecha.split('-'); let h = d.hora.split(':');
+      return timestamp.date(int(f[0]),int(f[1]),int(f[2])) + duration.value(int(h[0]) + 4,'h');
+    }
+    function horarioPublicado(d) {
+      let f = d.fecha.split('-');
+      let numero = timestamp.date(int(f[0]),int(f[1]),int(f[2])).dayOfWeek();
+      let dia = ['lunes','martes','miercoles','jueves','viernes','sabado','domingo'][numero - 1];
+      return d.hora in get(/databases/$(database)/documents/profesionales/$(d.doctorId)).data.get('horasPorDia',{}).get(dia,[]);
+    }
+    function reservaValida(d,id) {
+      let r = getAfter(/databases/$(database)/documents/reservas/$(d.reservaId)).data;
+      return d.reservaId == d.doctorId + '_' + d.fecha + '_' + d.hora
+        && r.consultaId == id && r.doctorId == d.doctorId && r.fecha == d.fecha && r.hora == d.hora
+        && d.hora.matches('^([01][0-9]|2[0-3]):00$')
+        && d.inicio == inicioEsperado(d) && d.fin == d.inicio + duration.value(1,'h') && horarioPublicado(d);
+    }
+    function actualizaChat(c,n,id) {
+      let mensaje = getAfter(/databases/$(database)/documents/conversaciones/$(n.ultimoMensajeChatConvId)/mensajes/$(n.ultimoMensajeChatId)).data;
+      let limitado = request.auth.uid == c.pacienteId && c.estado == 'pago_en_revision' && !c.get('doctorRespondio',false);
+      return puedeEnviarChat(c)
+        && n.diff(c).affectedKeys().hasOnly(['mensajesPrevios','doctorRespondio','ultimoMensajeChatId','ultimoMensajeChatConvId'])
+        && n.mensajesPrevios == c.get('mensajesPrevios',0) + (limitado ? 1 : 0)
+        && n.doctorRespondio == (c.get('doctorRespondio',false) || request.auth.uid == c.doctorId)
+        && n.ultimoMensajeChatConvId == c.conversacionId && mensaje.consultaId == id && mensaje.de == request.auth.uid
+        && !exists(/databases/$(database)/documents/conversaciones/$(n.ultimoMensajeChatConvId)/mensajes/$(n.ultimoMensajeChatId));
+    }
+    match /consultas/{id} {
+      allow read: if participaConsulta(resource.data) || esAdmin();
+      allow create: if (esPaciente() || esProfesional()) && request.resource.data.pacienteId == request.auth.uid
+        && request.resource.data.doctorId != request.auth.uid && request.resource.data.estado == 'pendiente_pago'
+        && get(/databases/$(database)/documents/usuarios/$(request.resource.data.doctorId)).data.rol == 'profesional'
+        && request.resource.data.modalidad in ['chat','llamada','video']
+        && request.resource.data.costoConsulta == get(/databases/$(database)/documents/profesionales/$(request.resource.data.doctorId)).data.costoConsulta
+        && get(/databases/$(database)/documents/profesionales/$(request.resource.data.doctorId)).data.get('suscripcionActiva',false) == true
+        && request.resource.data.mensajesPrevios == 0 && request.resource.data.doctorRespondio == false
+        && request.resource.data.comprobanteUrl == '' && request.resource.data.politicaAceptada == false
+        && !enMigracionAgenda() && request.resource.data.inicio > request.time
+        && request.resource.data.conversacionId in [request.resource.data.pacienteId + '_' + request.resource.data.doctorId,request.resource.data.doctorId + '_' + request.resource.data.pacienteId]
+        && getAfter(/databases/$(database)/documents/conversaciones/$(request.resource.data.conversacionId)).data.consultaId == id
+        && reservaValida(request.resource.data,id);
+      allow update: if estaAutenticado() && (
+        (request.auth.uid == resource.data.pacienteId
+          && resource.data.estado in ['pendiente_pago','rechazada'] && request.resource.data.estado == 'pago_en_revision'
+          && request.resource.data.comprobanteUrl is string && request.resource.data.comprobanteUrl.size() > 0
+          && request.resource.data.politicaAceptada == true && request.resource.data.politicaAceptadaEn == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','comprobanteUrl','fechaPago','motivoRechazo','politicaAceptada','politicaVersion','politicaAceptadaEn']))
+        || ((request.auth.uid == resource.data.pacienteId || request.auth.uid == resource.data.doctorId)
+          && resource.data.estado == 'pendiente_pago' && request.resource.data.estado == 'cancelada'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','motivoRechazo'])
+          && !existsAfter(/databases/$(database)/documents/reservas/$(resource.data.reservaId)))
+        || (esProfesional() && request.auth.uid == resource.data.doctorId
+          && resource.data.estado in ['pago_en_revision','habilitada','rechazada']
+          && request.resource.data.estado in ['habilitada','rechazada']
+          && request.resource.data.aprobadoPor == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','motivoRechazo','fechaValidacion','aprobadoPor']))
+        || (participaConsulta(resource.data) && resource.data.estado == 'habilitada' && request.resource.data.estado == 'finalizada'
+          && request.time >= resource.data.inicio
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','fechaFinalizacion']))
+        || (participaConsulta(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['recordatorioPacienteEnviado','recordatorioDoctorEnviado']))
+        || (request.resource.data.get('ultimoMensajeChatId','') != ''
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mensajesPrevios','doctorRespondio','ultimoMensajeChatId','ultimoMensajeChatConvId'])
+          && actualizaChat(resource.data,request.resource.data,id))
+        || (request.auth.uid == resource.data.pacienteId && resource.data.estado in ['pago_en_revision','habilitada','rechazada']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fecha','hora','reservaId','inicio','fin','reprogramaciones','ultimaReprogramacion','recordatorioPacienteEnviado','recordatorioDoctorEnviado'])
+          && request.resource.data.reprogramaciones == resource.data.get('reprogramaciones',0) + 1
+          && request.resource.data.inicio > request.time && reservaValida(request.resource.data,id)
+          && !existsAfter(/databases/$(database)/documents/reservas/$(resource.data.reservaId)))
+        || (esSuperAdmin() && enMigracionAgenda()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reservaId','inicio','fin','conversacionId','mensajesPrevios','doctorRespondio','reprogramaciones','fechaOriginal','horaOriginal']))
+      );
+    }
+    match /reservas/{reservaId} {
+      allow read: if estaAutenticado();
+      allow create: if estaAutenticado()
+        && request.resource.data.keys().hasOnly(['doctorId','fecha','hora','consultaId'])
+        && reservaId == request.resource.data.doctorId + '_' + request.resource.data.fecha + '_' + request.resource.data.hora
+        && (request.auth.uid == getAfter(/databases/$(database)/documents/consultas/$(request.resource.data.consultaId)).data.pacienteId || (esSuperAdmin() && enMigracionAgenda()))
+        && getAfter(/databases/$(database)/documents/consultas/$(request.resource.data.consultaId)).data.reservaId == reservaId;
+      allow delete: if estaAutenticado()
+        && participaConsulta(get(/databases/$(database)/documents/consultas/$(resource.data.consultaId)).data)
+        && (getAfter(/databases/$(database)/documents/consultas/$(resource.data.consultaId)).data.estado == 'cancelada'
+          || getAfter(/databases/$(database)/documents/consultas/$(resource.data.consultaId)).data.reservaId != reservaId);
+    }
+
+    // Suscripción del doctor a la plataforma (mensual, semestral o anual): el doctor paga al admin por QR y
+    // sube su comprobante; el admin lo valida. Al aprobar, se activa profesionales/{doctorId}.
+    function precioMembresia(campo, predeterminado) {
+      return exists(/databases/$(database)/documents/config/pagos)
+        ? get(/databases/$(database)/documents/config/pagos).data.get(campo, predeterminado)
+        : predeterminado;
+    }
+    match /suscripciones/{id} {
+      allow read: if estaAutenticado() && (request.auth.uid == resource.data.doctorId || esAdmin());
+      allow create: if esProfesional()
+        && request.resource.data.doctorId == request.auth.uid
+        && request.resource.data.estado == 'pendiente_pago'
+        && request.resource.data.plan in ['mensual', 'semestral', 'anual']
+        && request.resource.data.precio is number
+        && (
+          (request.resource.data.plan == 'mensual' && request.resource.data.precio == precioMembresia('precioMensual', 250))
+          || (request.resource.data.plan == 'semestral' && request.resource.data.precio == precioMembresia('precioSemestral', 1125))
+          || (request.resource.data.plan == 'anual' && request.resource.data.precio == precioMembresia('precioAnual', 1950))
+        );
+      allow update: if estaAutenticado() && (
+          (
+            request.auth.uid == resource.data.doctorId
+            && request.resource.data.doctorId == resource.data.doctorId
+            && request.resource.data.plan == resource.data.plan
+            && request.resource.data.precio == resource.data.precio
+            && resource.data.estado in ['pendiente_pago', 'rechazada']
+            && request.resource.data.estado == 'pago_en_revision'
+            && request.resource.data.comprobanteUrl is string
+          )
+          || (
+            esAdmin()
+            && resource.data.estado == 'pago_en_revision'
+            && request.resource.data.estado in ['activa', 'rechazada']
+          )
+        );
+      allow delete: if esAdmin();
+    }
+
+    // Llamadas de audio/video entre paciente y doctor (señalización WebRTC): el id del documento es
+    // el mismo que el de su conversación, así que solo hay una llamada vigente por pareja.
+    // El contenido técnico (oferta, respuesta, candidatos ICE) lo escriben libremente los dos
+    // participantes; lo importante es que nadie ajeno a la conversación pueda leer ni tocar el documento.
+    function llamadaEnHorario(c,convId) {
+      return participaConsulta(c) && enHorario(c) && c.conversacionId == convId
+        && request.resource.data.pacienteId == c.pacienteId && request.resource.data.doctorId == c.doctorId
+        && request.resource.data.participantes == [c.pacienteId,c.doctorId]
+        && request.resource.data.venceEn == c.fin
+        && request.resource.data.tipo in ['audio','video'] && request.resource.data.llamanteId in [c.pacienteId,c.doctorId]
+        && get(/databases/$(database)/documents/conversaciones/$(convId)).data.consultaId == request.resource.data.consultaId;
+    }
+    function llamadaLaboratorio(convId,n) {
+      let conv = get(/databases/$(database)/documents/conversaciones/$(convId)).data;
+      return conversacionLaboratorioValida(convId,conv)
+        && n.tipoConversacion == 'laboratorio' && n.laboratorioId == conv.laboratorioId
+        && n.pacienteId == conv.clienteId && n.doctorId == conv.laboratorioId
+        && n.participantes == conv.participantes && n.llamanteId in conv.participantes
+        && n.tipo == 'audio' && n.consultaId == null && n.venceEn == null;
+    }
+    function llamadaValida(convId,n) {
+      return (n.get('tipoConversacion','consulta') == 'laboratorio' && llamadaLaboratorio(convId,n))
+        || (n.get('tipoConversacion','consulta') != 'laboratorio' && llamadaEnHorario(get(/databases/$(database)/documents/consultas/$(n.consultaId)).data,convId));
+    }
+    match /llamadas/{convId} {
+      allow read: if estaAutenticado() && (request.auth.uid in convId.split('_') || request.auth.uid in resource.data.participantes);
+      allow create: if estaAutenticado() && request.auth.uid == request.resource.data.llamanteId
+        && request.resource.data.estado == 'llamando'
+        && llamadaValida(convId,request.resource.data);
+      allow update: if estaAutenticado() && request.auth.uid in convId.split('_') && (
+        (request.resource.data.estado in ['finalizada','rechazada']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']))
+        || (request.resource.data.estado == 'llamando' && request.auth.uid == request.resource.data.llamanteId
+          && llamadaValida(convId,request.resource.data))
+        || (request.resource.data.consultaId == resource.data.consultaId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['oferta','respuesta','estado','candidatosLlamante','candidatosReceptor'])
+          && llamadaValida(convId,request.resource.data))
+      );
+    }
+
+    // Notificaciones dentro de la app (campanita): cualquier persona autenticada puede crearle una
+    // notificación a otra (ej. el doctor avisa de un mensaje, el admin de un pago aprobado), pero solo
+    // el destinatario puede leerlas o marcarlas como leídas.
+    match /notificaciones/{id} {
+      allow read: if estaAutenticado() && resource.data.paraUid == request.auth.uid;
+      allow create: if estaAutenticado()
+        && request.resource.data.paraUid is string
+        && request.resource.data.texto is string
+        && (request.resource.data.get('tipo', '') != 'comunicado_admin'
+          || (esAdmin() && request.resource.data.autorId == request.auth.uid
+            && get(/databases/$(database)/documents/usuarios/$(request.resource.data.paraUid)).data.rol == 'profesional'))
+        && request.resource.data.leida == false;
+      allow update: if estaAutenticado()
+        && resource.data.paraUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leida']);
+      allow delete: if esAdmin();
+    }
+
+    // Configuración general (por ahora, el QR y los datos de pago que ve el paciente al pagar
+    // una consulta). Cualquiera autenticado la lee; solo el admin la edita.
+    match /config/{id} {
+      allow read: if estaAutenticado();
+      allow write: if id in ['pagos','agenda'] ? esSuperAdmin() : esAdmin();
+    }
+
+    // Todo lo demás (favoritos,
+    // notificaciones: aún no conectadas a la app) queda cerrado salvo
+    // para el admin, hasta que se definan sus reglas específicas.
+    match /{coleccion}/{id} {
+      allow read, write: if esAdmin() && !(coleccion in ['config', 'informes', 'recetas', 'informesLaboratorio', 'consultas', 'reservas', 'conversaciones', 'llamadas', 'laboratorios', 'membresiasLaboratorios', 'beneficiosMembresia']);
+    }
+  }
+}
